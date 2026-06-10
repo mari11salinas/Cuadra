@@ -1,0 +1,1156 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#10B981;--gi:#ECFDF5;--gd:#065F46;--gm:#059669;
+  --ind:#6366F1;--indi:#EEF2FF;--indd:#3730A3;
+  --bg:#F8FAFC;--w:#fff;--t:#0F172A;--mu:#64748B;--muli:#94A3B8;
+  --bo:#E2E8F0;--bos:#CBD5E1;
+  --re:#EF4444;--rei:#FEF2F2;--red:#991B1B;
+  --ye:#F59E0B;--yei:#FFFBEB;--yed:#92400E;
+  --r:12px;--rl:16px;--rs:8px;--nb:64px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04)
+}
+html,body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}
+.screen{display:none;flex-direction:column;min-height:100vh;background:var(--bg);animation:fi .2s ease}
+.screen.active{display:flex}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.topbar{display:flex;align-items:center;gap:8px;padding:13px 16px;background:var(--w);border-bottom:0.5px solid var(--bo);position:sticky;top:0;z-index:20;box-shadow:var(--sh)}
+.topbar h2{font-size:15px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t)}
+.nb{background:none;border:none;color:var(--g);min-width:44px;min-height:44px;cursor:pointer;padding:0 6px;border-radius:8px;font-family:inherit;display:flex;align-items:center;justify-content:center;font-size:20px}
+.nb:hover{background:var(--gi)}
+.content{padding:16px;flex:1;padding-bottom:calc(var(--nb) + 24px)}
+.btn-p{background:var(--g);color:#fff;border:none;border-radius:var(--r);padding:0 20px;font-size:15px;font-weight:600;width:100%;cursor:pointer;margin-top:8px;font-family:inherit;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s}
+.btn-p:hover{background:var(--gm)}
+.btn-s{background:var(--w);color:var(--g);border:1.5px solid var(--g);border-radius:var(--r);padding:0 20px;font-size:15px;font-weight:600;width:100%;cursor:pointer;margin-top:8px;font-family:inherit;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-ind{background:var(--ind);color:#fff;border:none;border-radius:var(--r);padding:0 20px;font-size:15px;font-weight:600;width:100%;cursor:pointer;margin-top:8px;font-family:inherit;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-ghost{background:transparent;color:var(--mu);border:0.5px solid var(--bo);border-radius:var(--r);padding:0 16px;font-size:14px;width:100%;cursor:pointer;margin-top:6px;font-family:inherit;min-height:44px;display:flex;align-items:center;justify-content:center}
+.btn-pagado{background:var(--g);color:#fff;border:none;border-radius:var(--rl);font-size:18px;font-weight:700;width:85%;cursor:pointer;font-family:inherit;min-height:60px;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;box-shadow:0 4px 14px rgba(16,185,129,.3)}
+.card{background:var(--w);border-radius:var(--rl);padding:16px;margin-bottom:12px;border:0.5px solid var(--bo);box-shadow:var(--sh)}
+.card-flat{background:var(--w);border-radius:var(--rl);padding:14px;margin-bottom:10px;border:0.5px solid var(--bo)}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.chip-g{background:var(--gi);color:var(--gd)}
+.chip-y{background:var(--yei);color:var(--yed)}
+.chip-r{background:var(--rei);color:var(--red)}
+.chip-i{background:var(--indi);color:var(--indd)}
+.chip-s{background:#F1F5F9;color:#475569}
+.prog{background:#E2E8F0;border-radius:4px;height:6px;overflow:hidden;margin:6px 0}
+.prog-f{height:100%;background:var(--g);border-radius:4px;transition:width .5s ease}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;text-transform:uppercase}
+.av-g{background:var(--gi);color:var(--gd)}
+.av-i{background:var(--indi);color:var(--indd)}
+.av-y{background:var(--yei);color:var(--yed)}
+.av-r{background:var(--rei);color:var(--red)}
+.av-u{background:#F1F5F9;color:#334155}
+.av-p{background:#F0FDF4;color:#166534}
+.row{display:flex;align-items:center;gap:10px}
+.f1{flex:1;min-width:0}
+.mu{color:var(--mu)}
+.sm{font-size:13px}
+.xs{font-size:11px}
+.fw{font-weight:600}
+.fw5{font-weight:500}
+.divider{height:0.5px;background:var(--bo);margin:12px 0}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.sc{background:var(--w);border-radius:var(--rs);padding:12px;border:0.5px solid var(--bo)}
+.lbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;font-weight:500}
+.fg{margin-bottom:12px}
+.fl{font-size:12px;color:var(--mu);margin-bottom:5px;display:block;font-weight:500}
+input,textarea,select{background:var(--w);border:0.5px solid var(--bo);border-radius:var(--rs);color:var(--t);padding:12px 14px;font-size:16px;width:100%;outline:none;font-family:inherit;-webkit-appearance:none;min-height:48px;transition:border .15s}
+input:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+.input-err{border-color:var(--re)!important}
+.err{color:var(--re);font-size:11px;margin-top:3px}
+.copy-row{background:var(--bg);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin:5px 0;border:0.5px solid var(--bo);min-height:52px;transition:background .15s}
+.copy-row:active{background:var(--gi)}
+.np-wrap{display:flex;background:#F1F5F9;border-radius:var(--r);padding:3px;gap:2px;margin-bottom:14px}
+.np{flex:1;text-align:center;padding:9px 4px;font-size:12px;font-weight:600;color:var(--mu);cursor:pointer;border-radius:9px;border:none;background:transparent;font-family:inherit;min-height:38px}
+.np.on{background:var(--w);color:var(--g);box-shadow:var(--sh)}
+.cw{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:32px 20px 80px;text-align:center}
+.big-ico{width:72px;height:72px;border-radius:50%;background:var(--gi);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:18px;color:var(--gd)}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:5px}
+.tl-line{width:1.5px;background:var(--bo);margin:0 auto;height:18px}
+.gasto-card{background:var(--w);border-radius:var(--rl);padding:14px;margin-bottom:10px;border:0.5px solid var(--bo);cursor:pointer;box-shadow:var(--sh);transition:border-color .15s}
+.gasto-card:active{border-color:var(--g)}
+.proj-card{background:var(--w);border-radius:var(--rl);padding:16px;margin-bottom:12px;border:0.5px solid var(--bo);cursor:pointer;box-shadow:var(--sh)}
+.proj-card:active{border-color:var(--g)}
+.tag{font-size:11px;background:var(--gi);color:var(--gd);padding:3px 10px;border-radius:20px;display:inline-block;font-weight:500}
+.tag-blue{font-size:11px;background:var(--indi);color:var(--indd);padding:3px 10px;border-radius:20px;display:inline-block;font-weight:500}
+.bsim{width:100%;border-radius:var(--r);overflow:hidden;border:0.5px solid var(--bo);background:var(--gi);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.rlines{display:flex;flex-direction:column;gap:4px;width:90px}
+.rline{height:5px;border-radius:2px;background:var(--g);opacity:.25}
+.rline.dk{opacity:.55;width:65%}
+.rline.tot{opacity:1;height:7px}
+.wa-opt{background:var(--w);border:0.5px solid var(--bo);border-radius:var(--r);padding:14px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.wa-opt.sel{border-color:var(--g);background:var(--gi)}
+.wa-opt.sel .wa-t{color:var(--gd)}
+.wa-t{font-weight:600;font-size:13px;margin-bottom:2px}
+.wa-d{font-size:12px;color:var(--mu);line-height:1.5}
+.tog-w{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:8px}
+.tog{width:44px;height:26px;background:#D1FAE5;border-radius:13px;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
+.tog::after{content:'';position:absolute;width:22px;height:22px;background:var(--g);border-radius:50%;top:2px;left:20px;transition:.2s}
+.tog.off{background:var(--bo)}
+.tog.off::after{background:var(--muli);left:2px}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--bo);transition:all .2s}
+.step-dot.active{background:var(--g);width:22px;border-radius:4px}
+.step-dot.done{background:var(--g)}
+.bot-nav{background:var(--w);border-top:0.5px solid var(--bo);display:flex;z-index:20;height:var(--nb);box-shadow:0 -1px 8px rgba(0,0,0,.06)}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:transparent;font-family:inherit;min-height:var(--nb);color:var(--mu);font-size:10px;font-weight:600;padding:0}
+.bni.on{color:var(--g)}
+.bni i{font-size:22px}
+.notif-wrap{border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.nw-wa{border:1.5px solid #22C55E}
+.nw-em{border:1.5px solid var(--ind)}
+.nh-wa{padding:10px 14px;background:#F0FDF4;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid #BBF7D0}
+.nh-em{padding:10px 14px;background:var(--indi);display:flex;align-items:center;gap:8px;border-bottom:0.5px solid #C7D2FE}
+.nb-body{padding:12px 14px;font-size:13px;line-height:1.7;background:var(--bg)}
+.email-prev{background:var(--w);border-radius:var(--rs);padding:14px;border:0.5px solid var(--bo);font-size:12px;line-height:1.8}
+.int-card{background:var(--w);border-radius:var(--r);padding:14px;margin-bottom:10px;border:0.5px solid var(--bo);box-shadow:var(--sh)}
+.sec-title{font-size:20px;font-weight:700;color:var(--t);margin-bottom:6px;line-height:1.3}
+.sec-sub{font-size:14px;color:var(--mu);margin-bottom:20px;line-height:1.6}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.feature-card{background:var(--w);border-radius:var(--r);padding:14px;border:0.5px solid var(--bo);box-shadow:var(--sh)}
+.feature-icon{width:36px;height:36px;border-radius:8px;background:var(--gi);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px}
+.compare-row{display:flex;gap:0;border-bottom:0.5px solid var(--bo)}
+.compare-row:last-child{border-bottom:none}
+.compare-cell{flex:1;padding:10px 8px;font-size:12px}
+.compare-bad{color:var(--red);background:var(--rei)}
+.compare-good{color:var(--gd);background:var(--gi)}
+.testi-card{background:var(--w);border-radius:var(--rl);padding:16px;margin-bottom:10px;border:0.5px solid var(--bo);box-shadow:var(--sh)}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--gi);color:var(--gd);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+.uni-badge{font-size:10px;background:#F1F5F9;color:#475569;padding:2px 8px;border-radius:20px;display:inline-block;font-weight:500;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.plan-card{background:var(--w);border-radius:var(--rl);padding:20px;margin-bottom:14px;border:1.5px solid var(--bo);box-shadow:var(--sh);position:relative}
+.plan-card.premium{border-color:var(--g);box-shadow:0 0 0 2px rgba(16,185,129,.15),var(--sh)}
+.plan-popular{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-size:11px;font-weight:700;padding:3px 14px;border-radius:20px;white-space:nowrap;letter-spacing:.3px}
+.plan-price-big{font-size:32px;font-weight:800;color:var(--t);letter-spacing:-1px;line-height:1}
+.plan-feature{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:13px;border-bottom:0.5px solid var(--bo)}
+.plan-feature:last-child{border-bottom:none}
+.plan-feature i{flex-shrink:0;margin-top:2px}
+.plan-toggle{display:flex;background:#F1F5F9;border-radius:var(--r);padding:3px;gap:2px;margin-bottom:20px}
+.pt-btn{flex:1;padding:9px 8px;font-size:13px;font-weight:600;color:var(--mu);cursor:pointer;border-radius:9px;border:none;background:transparent;font-family:inherit;text-align:center;transition:all .15s}
+.pt-btn.on{background:var(--w);color:var(--g);box-shadow:var(--sh)}
+.savings-badge{background:var(--gi);color:var(--gd);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;display:inline-block;margin-left:6px}
+.compare-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px}
+.compare-table th{padding:8px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;background:#F8FAFC;border-bottom:1px solid var(--bo)}
+.compare-table td{padding:9px 10px;border-bottom:0.5px solid var(--bo);vertical-align:top}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .col-feat{color:var(--mu);width:45%}
+.compare-table .col-free{text-align:center;color:var(--mu)}
+.compare-table .col-prem{text-align:center;color:var(--gd);font-weight:600}
+.faq-item{border-bottom:0.5px solid var(--bo);padding:14px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.faq-a{font-size:13px;color:var(--mu);margin-top:8px;line-height:1.6;display:none}
+.faq-a.open{display:block}
+.urgency-bar{background:linear-gradient(135deg,#FFF7ED,#FFFBEB);border:0.5px solid #FDE68A;border-radius:var(--rs);padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.badge-premium{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#D97706,#F59E0B);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;vertical-align:middle}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fi .2s ease}
+.modal-overlay.hidden{display:none}
+.modal-sheet{background:var(--w);border-radius:20px 20px 0 0;padding:24px 20px 32px;width:100%;max-width:480px;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--bo);border-radius:2px;margin:0 auto 20px}
+.isw{position:relative;width:100%}
+.isw-input{background:var(--w);border:0.5px solid var(--bo);border-radius:var(--rs);color:var(--t);padding:12px 40px 12px 14px;font-size:16px;width:100%;outline:none;font-family:inherit;min-height:48px;transition:border .15s;cursor:pointer;-webkit-appearance:none}
+.isw-input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(16,185,129,.12)}
+.isw-input.has-val{border-color:var(--g)}
+.isw-input.err-state{border-color:var(--re);box-shadow:0 0 0 3px rgba(239,68,68,.1)}
+.isw-arrow{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:16px;pointer-events:none;transition:transform .2s}
+.isw-arrow.open{transform:translateY(-50%) rotate(180deg)}
+.isw-clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:15px;cursor:pointer;background:none;border:none;padding:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;min-width:auto;min-height:auto;width:28px;height:28px}
+.isw-clr:hover{background:var(--rei);color:var(--re)}
+.isw-drop{background:var(--w);border:0.5px solid var(--bo);border-radius:var(--r);margin-top:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1);display:none}
+.isw-drop.open{display:block}
+.isw-srch{padding:10px 12px;border-bottom:0.5px solid var(--bo);display:flex;align-items:center;gap:8px;background:#F8FAFC}
+.isw-srch i{font-size:16px;color:var(--mu);flex-shrink:0}
+.isw-srch input{border:none;background:transparent;padding:0;font-size:14px;min-height:auto;box-shadow:none;color:var(--t);width:100%}
+.isw-srch input:focus{border:none;box-shadow:none}
+.isw-list{max-height:210px;overflow-y:auto}
+.isw-item{padding:11px 14px;cursor:pointer;font-size:14px;color:var(--t);border-bottom:0.5px solid var(--bo);display:flex;align-items:center;gap:8px}
+.isw-item:last-child{border-bottom:none}
+.isw-item:hover{background:var(--gi)}
+.isw-item.add-opt{color:var(--g);font-weight:600}
+.isw-item.add-opt:hover{background:var(--gi)}
+.isw-empty{padding:14px;text-align:center;color:var(--mu);font-size:13px}
+.isw-pill{display:inline-flex;align-items:center;gap:6px;background:var(--gi);color:var(--gd);border:0.5px solid #A7F3D0;border-radius:20px;padding:5px 10px 5px 12px;font-size:13px;font-weight:600;margin-top:6px}
+.isw-pill button{background:none;border:none;cursor:pointer;color:var(--gd);font-size:16px;padding:0;line-height:1;display:flex;align-items:center;min-width:auto;min-height:auto}
+.btn-prem{background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none;border-radius:var(--r);padding:0 20px;font-size:15px;font-weight:700;width:100%;cursor:pointer;margin-top:8px;font-family:inherit;min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(16,185,129,.3)}
+.plan-feature{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:13px;border-bottom:0.5px solid var(--bo)}
+.plan-feature:last-child{border-bottom:none}
+.badge-prem{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#D97706,#F59E0B);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;vertical-align:middle}
+</style>
+
+<div id="s-land" class="screen active">
+  <div style="background:var(--w);padding:14px 16px;border-bottom:0.5px solid var(--bo);display:flex;align-items:center;gap:10px;box-shadow:var(--sh)">
+    <div style="font-size:18px;font-weight:800;color:var(--g);flex:1;letter-spacing:-0.5px">cuadra</div>
+    <button class="nb" style="font-size:13px;min-width:auto;padding:0 12px;background:var(--gi);color:var(--gd);border-radius:8px;font-weight:600" onclick="startDemo()">demo</button>
+    <button class="btn-p" style="width:auto;min-height:36px;padding:0 14px;margin:0;font-size:13px" onclick="nav('s-registro')">empezar</button>
+  </div>
+  <div style="overflow-y:auto;flex:1">
+    <div style="padding:32px 20px 24px;text-align:center;background:var(--w);border-bottom:0.5px solid var(--bo)">
+      <div class="hero-badge"><i class="ti ti-school" style="font-size:14px" aria-hidden="true"></i>Para estudiantes de Concepción</div>
+      <h1 style="font-size:26px;font-weight:800;line-height:1.2;margin-bottom:12px;color:var(--t)">No vuelvas a perseguir pagos de trabajos grupales.</h1>
+      <p style="font-size:15px;color:var(--mu);margin-bottom:0;line-height:1.6">Registra el gasto una vez. Cuadra divide, notifica y cobra por ti — con recordatorio por WhatsApp <em>y</em> correo.</p>
+    </div>
+
+    <!-- PLANES LADO A LADO -->
+    <div style="padding:24px 16px 20px;background:var(--bg)">
+      <div style="text-align:center;margin-bottom:16px">
+        <div class="fw" style="font-size:18px;margin-bottom:4px">Elige tu plan</div>
+        <div class="xs mu">Sin tarjeta para el plan gratis. Sin permanencia.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start">
+
+        <!-- GRATIS -->
+        <div style="background:var(--w);border-radius:var(--rl);padding:16px;border:1.5px solid var(--bo);box-shadow:var(--sh)">
+          <div class="lbl" style="margin-bottom:6px">Gratis</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:2px">$0</div>
+          <div class="xs mu" style="margin-bottom:12px">Para siempre</div>
+          <div style="font-size:12px;color:var(--mu);line-height:1.8;margin-bottom:14px;border-top:0.5px solid var(--bo);padding-top:10px">
+            <div>✓ 3 proyectos</div>
+            <div>✓ 4 integrantes</div>
+            <div>✓ División igual</div>
+            <div>✓ Recordatorio inicial</div>
+            <div>✓ Datos bancarios</div>
+            <div style="color:var(--muli)">✗ Sin boletas</div>
+            <div style="color:var(--muli)">✗ Sin recordatorios escalados</div>
+          </div>
+          <button style="background:var(--w);color:var(--g);border:1.5px solid var(--g);border-radius:var(--r);padding:0 12px;font-size:13px;font-weight:600;width:100%;cursor:pointer;min-height:44px;font-family:inherit" onclick="elegirPlan('free')">Empezar gratis</button>
+        </div>
+
+        <!-- PREMIUM -->
+        <div style="background:var(--w);border-radius:var(--rl);padding:16px;border:2px solid var(--g);box-shadow:0 0 0 3px rgba(16,185,129,.1),var(--sh);position:relative">
+          <div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-size:10px;font-weight:700;padding:2px 12px;border-radius:20px;white-space:nowrap">Más popular</div>
+          <div class="lbl" style="margin-bottom:6px;color:var(--gd)">Premium</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:2px">$4.990</div>
+          <div class="xs" style="color:var(--gd);font-weight:600;margin-bottom:1px">por semestre</div>
+          <div class="xs mu" style="margin-bottom:12px">menos de $1.000/mes</div>
+          <div style="font-size:12px;color:var(--t);line-height:1.8;margin-bottom:14px;border-top:0.5px solid var(--bo);padding-top:10px">
+            <div style="color:var(--gd)">✓ <strong>Ilimitados</strong></div>
+            <div style="color:var(--gd)">✓ <strong>12 integrantes</strong></div>
+            <div style="color:var(--gd)">✓ División + %</div>
+            <div style="color:var(--gd)">✓ <strong>Recordatorios WA+Email</strong></div>
+            <div style="color:var(--gd)">✓ <strong>Boletas adjuntas</strong></div>
+            <div style="color:var(--gd)">✓ Historial completo</div>
+            <div style="color:var(--gd)">✓ Soporte prioritario</div>
+          </div>
+          <button class="btn-prem" style="margin-top:0;min-height:44px;font-size:13px;padding:0 8px" onclick="elegirPlan('premium')">Activar por $4.990 →</button>
+        </div>
+      </div>
+
+      <!-- DEMO CTA -->
+      <div style="text-align:center;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--bo)">
+        <div class="xs mu" style="margin-bottom:8px">¿No estás segura? Prueba sin registrarte</div>
+        <button style="background:transparent;color:var(--g);border:1px solid var(--g);border-radius:var(--r);padding:0 20px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;font-family:inherit;width:100%;max-width:280px;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick="startDemo()"><i class="ti ti-player-play" style="font-size:16px"></i>Ver demo interactiva</button>
+      </div>
+    </div>
+
+    <div style="padding:0 20px 24px">
+      <div class="card" style="margin-bottom:20px">
+        <div class="lbl" style="margin-bottom:8px">Así se pierde tu cobro</div>
+        <div style="font-size:13px;color:var(--mu);border-left:3px solid var(--re);padding-left:10px;margin-bottom:8px;line-height:1.8">
+          <div>Gente, me deben $4.500 de los materiales</div>
+          <div style="opacity:.5">jajaja morí con el meme del profe</div>
+          <div style="opacity:.5">JAJAJAJA buenísimo</div>
+          <div style="opacity:.5">quién va a buscar los materiales?</div>
+        </div>
+        <div class="chip chip-r xs">Tu mensaje se perdió entre 6 mensajes</div>
+      </div>
+      <div style="text-align:center;margin-bottom:28px">
+        <div class="sec-title">El problema de siempre.</div>
+        <div class="sec-sub">Siempre hay alguien que pone la plata primero. Y ese alguien termina persiguiendo a todo el mundo.</div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon">💬</div><div class="fw5 sm" style="margin-bottom:3px">Mensajes perdidos</div><div class="xs mu">Tu cobro desaparece entre memes</div></div>
+        <div class="feature-card"><div class="feature-icon">❓</div><div class="fw5 sm" style="margin-bottom:3px">Nadie sabe quién pagó</div><div class="xs mu">Transferencias sin contexto</div></div>
+        <div class="feature-card"><div class="feature-icon">😬</div><div class="fw5 sm" style="margin-bottom:3px">Incómodo cobrar</div><div class="xs mu">Nadie quiere ser el pesado</div></div>
+        <div class="feature-card"><div class="feature-icon">💸</div><div class="fw5 sm" style="margin-bottom:3px">Financias al grupo</div><div class="xs mu">Sin saber cuándo recuperas</div></div>
+      </div>
+      <div style="text-align:center;margin-bottom:24px">
+        <div class="sec-title">Tres pasos. Sin perseguir a nadie.</div>
+        <div class="sec-sub">Registra una vez y Cuadra se encarga del resto.</div>
+      </div>
+      <div class="card" style="margin-bottom:10px"><div class="row" style="margin-bottom:8px"><div class="step-num">1</div><div class="fw sm">Registra el gasto</div></div><div class="xs mu">Monto, quiénes participan y opcionalmente una boleta. 10 segundos.</div></div>
+      <div class="card" style="margin-bottom:10px"><div class="row" style="margin-bottom:8px"><div class="step-num">2</div><div class="fw sm">División automática</div></div><div class="xs mu">La app calcula cuánto debe cada persona y les notifica por WhatsApp Y correo al instante.</div></div>
+      <div class="card" style="margin-bottom:20px"><div class="row" style="margin-bottom:8px"><div class="step-num">3</div><div class="fw sm">Recordatorios inteligentes</div></div><div class="xs mu">Cuadra envía recordatorios escalados al deadline del proyecto. No a días fijos.</div></div>
+      <div style="text-align:center;margin-bottom:20px">
+        <div class="sec-title">Todo lo que necesitas. Nada que no.</div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon">🔔</div><div class="fw5 sm" style="margin-bottom:3px">WA + Email</div><div class="xs mu">Recordatorios por ambos canales automáticamente</div></div>
+        <div class="feature-card"><div class="feature-icon">📄</div><div class="fw5 sm" style="margin-bottom:3px">Comprobantes</div><div class="xs mu">Todos ven la boleta antes de pagar</div></div>
+        <div class="feature-card"><div class="feature-icon">🔗</div><div class="fw5 sm" style="margin-bottom:3px">Links sin registro</div><div class="xs mu">Tus compañeros pagan sin crear cuenta</div></div>
+        <div class="feature-card"><div class="feature-icon">⚡</div><div class="fw5 sm" style="margin-bottom:3px">Roles dinámicos</div><div class="xs mu">Cualquiera registra gastos. Sin tesorero fijo.</div></div>
+      </div>
+      <div style="text-align:center;margin-bottom:16px"><div class="sec-title">WhatsApp vs Cuadra</div></div>
+      <div class="card" style="padding:0;overflow:hidden;margin-bottom:20px">
+        <div style="display:flex;background:#F8FAFC;border-bottom:0.5px solid var(--bo)">
+          <div style="flex:1.2;padding:10px 12px;font-size:11px;font-weight:700;color:var(--mu)">Función</div>
+          <div style="flex:1;padding:10px 8px;font-size:11px;font-weight:700;color:var(--red);text-align:center">WhatsApp</div>
+          <div style="flex:1;padding:10px 8px;font-size:11px;font-weight:700;color:var(--gd);text-align:center">Cuadra</div>
+        </div>
+        <div class="compare-row"><div class="compare-cell" style="flex:1.2;font-weight:500">Registro</div><div class="compare-cell compare-bad" style="text-align:center;border-radius:0">Se pierde</div><div class="compare-cell compare-good" style="text-align:center;border-radius:0">Organizado</div></div>
+        <div class="compare-row"><div class="compare-cell" style="flex:1.2;font-weight:500">Recordatorios</div><div class="compare-cell compare-bad" style="text-align:center;border-radius:0">Tú cobras</div><div class="compare-cell compare-good" style="text-align:center;border-radius:0">Automáticos</div></div>
+        <div class="compare-row"><div class="compare-cell" style="flex:1.2;font-weight:500">Comprobantes</div><div class="compare-cell compare-bad" style="text-align:center;border-radius:0">Fotos sueltas</div><div class="compare-cell compare-good" style="text-align:center;border-radius:0">Organizados</div></div>
+        <div class="compare-row"><div class="compare-cell" style="flex:1.2;font-weight:500">Cobro</div><div class="compare-cell compare-bad" style="text-align:center;border-radius:0">Incómodo</div><div class="compare-cell compare-good" style="text-align:center;border-radius:0">La app cobra</div></div>
+      </div>
+      <div style="text-align:center;margin-bottom:16px"><div class="sec-title">Estudiantes reales. Problemas resueltos.</div></div>
+      <div class="testi-card"><div class="row" style="margin-bottom:8px"><div class="avatar av-g" style="width:36px;height:36px;font-size:12px">VR</div><div><div class="fw sm">Valentina Rodríguez</div><div class="xs mu">Arquitectura · UdeC</div></div></div><div class="xs mu" style="font-style:italic">"Antes tenía que recordarles manualmente a todos. Ahora registro el gasto una vez y listo."</div></div>
+      <div class="testi-card"><div class="row" style="margin-bottom:8px"><div class="avatar av-i" style="width:36px;height:36px;font-size:12px">SM</div><div><div class="fw sm">Sebastián Muñoz</div><div class="xs mu">Ing. Civil · UCSC</div></div></div><div class="xs mu" style="font-style:italic">"Lo mejor es que mis compañeros ven exactamente en qué se gastó la plata. Cero dramas."</div></div>
+      <div class="testi-card"><div class="row" style="margin-bottom:8px"><div class="avatar av-y" style="width:36px;height:36px;font-size:12px">CE</div><div><div class="fw sm">Catalina Espinoza</div><div class="xs mu">Diseño · UNAB</div></div></div><div class="xs mu" style="font-style:italic">"Ya no tengo que mandar 5 mensajes al grupo. La app cobra por mí."</div></div>
+      <div style="text-align:center;margin-top:24px;padding:24px 0;border-top:0.5px solid var(--bo)">
+        <div class="sec-title">Deja de cobrar manualmente.</div>
+        <div class="sec-sub">Registra el gasto una vez. Cuadra hace el resto.</div>
+        <button class="btn-p" style="max-width:280px;margin:0 auto 10px" onclick="elegirPlan('free')">Empezar gratis →</button>
+        <div class="xs mu">Sin tarjeta · Sin permanencia</div>
+      </div>
+      <div style="text-align:center;padding:16px 0;border-top:0.5px solid var(--bo);margin-top:8px">
+        <div style="font-size:15px;font-weight:700;color:var(--g);margin-bottom:4px">cuadra</div>
+        <div class="xs mu">© 2026 Cuadra · Hecho para estudiantes de Concepción</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="s-login" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Iniciar sesión</h2></div>
+  <div class="content" style="padding-top:24px">
+    <div class="fg"><label class="fl">Email</label><input type="email" id="l-e" placeholder="tu@email.com" inputmode="email" autocomplete="email"/><div class="err" id="l-ee" style="display:none">Email inválido</div></div>
+    <div class="fg"><label class="fl">Contraseña</label><input type="password" id="l-p" placeholder="••••••••" autocomplete="current-password"/><div class="err" id="l-pe" style="display:none">Mínimo 6 caracteres</div></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><input type="checkbox" id="l-rem" style="width:auto;min-height:auto;accent-color:var(--g)"/><label for="l-rem" class="xs mu">Recordar sesión</label></div>
+    <button class="btn-p" onclick="doLogin()">Entrar <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    <div style="text-align:center;margin-top:14px"><span class="xs mu">¿No tienes cuenta? </span><span class="xs fw" style="color:var(--g);cursor:pointer" onclick="nav('s-registro')">Crear cuenta →</span></div>
+    <button class="btn-ind" onclick="startDemo()" style="margin-top:16px">Ver demo interactiva</button>
+  </div>
+</div>
+
+<div id="s-registro" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Crear cuenta</h2><span class="chip chip-i xs" id="reg-lbl">1/3</span></div>
+  <div class="content" style="padding-top:20px">
+    <div style="display:flex;gap:6px;justify-content:center;margin-bottom:24px" id="reg-dots"></div>
+    <div id="reg-panel"></div>
+  </div>
+</div>
+
+<div id="s-home" class="screen">
+  <div class="topbar">
+    <div style="font-size:17px;font-weight:800;color:var(--g);flex:1;letter-spacing:-0.5px">cuadra</div>
+    <button class="nb" style="font-size:16px" onclick="nav('s-dashboard')" aria-label="Dashboard"><i class="ti ti-chart-bar"></i></button>
+    <div class="avatar av-u" style="width:34px;height:34px;font-size:12px;cursor:pointer;min-width:34px" onclick="nav('s-perfil')" id="home-av">?</div>
+  </div>
+  <div class="content">
+    <div style="margin-bottom:16px"><div style="font-size:18px;font-weight:700" id="home-g">Hola</div><div class="sm mu" id="home-s">0 proyectos</div></div>
+    <div id="home-projs"></div>
+    <button class="btn-p" onclick="nav('s-crear')">+ Crear proyecto</button>
+    <div class="lbl" style="margin:16px 0 8px">proyectos cerrados</div>
+    <div class="card-flat" style="opacity:.5;text-align:center;padding:20px"><div class="mu sm">Sin proyectos cerrados aún</div></div>
+  </div>
+  <nav class="bot-nav">
+    <button class="bni on" onclick="botNav('s-home',this)"><i class="ti ti-home"></i><span>Inicio</span></button>
+    <button class="bni" onclick="botNav('s-dashboard',this)"><i class="ti ti-chart-bar"></i><span>Dashboard</span></button>
+    <button class="bni" onclick="nav('s-pricing')"><i class="ti ti-star"></i><span>Premium</span></button>
+    <button class="bni" onclick="botNav('s-perfil',this)"><i class="ti ti-user"></i><span>Perfil</span></button>
+  </nav>
+</div>
+
+<div id="s-dashboard" class="screen">
+  <div class="topbar"><h2>Dashboard</h2></div>
+  <div class="content">
+    <div class="sg">
+      <div class="sc"><div class="lbl">recaudado</div><div style="font-size:20px;font-weight:700;color:var(--g)" id="db-r">$0</div></div>
+      <div class="sc"><div class="lbl">pendiente</div><div style="font-size:20px;font-weight:700;color:var(--re)" id="db-p">$0</div></div>
+      <div class="sc"><div class="lbl">proyectos</div><div style="font-size:20px;font-weight:700;color:var(--ind)" id="db-n">0</div></div>
+      <div class="sc"><div class="lbl">con boleta</div><div style="font-size:20px;font-weight:700;color:var(--g)" id="db-b">—</div></div>
+    </div>
+    <div class="card"><div class="fw sm" style="margin-bottom:10px">Recaudado por proyecto</div><div style="display:flex;align-items:flex-end;gap:6px;height:80px" id="db-bars"><div class="mu xs" style="align-self:center">Sin proyectos aún</div></div><div style="display:flex;gap:6px;margin-top:4px" id="db-lbls"></div></div>
+    <div class="card"><div class="fw sm" style="margin-bottom:10px">Comprobantes</div><div id="db-comp"><div class="xs mu">Sin gastos aún</div></div></div>
+  </div>
+  <nav class="bot-nav">
+    <button class="bni" onclick="botNav('s-home',this)"><i class="ti ti-home"></i><span>Inicio</span></button>
+    <button class="bni on" onclick="botNav('s-dashboard',this)"><i class="ti ti-chart-bar"></i><span>Dashboard</span></button>
+    <button class="bni" onclick="botNav('s-perfil',this)"><i class="ti ti-user"></i><span>Perfil</span></button>
+  </nav>
+</div>
+
+<div id="s-perfil" class="screen">
+  <div class="topbar"><h2>Mi perfil</h2></div>
+  <div class="content">
+    <div style="text-align:center;padding:16px 0 20px">
+      <div class="avatar av-p" style="width:68px;height:68px;font-size:22px;margin:0 auto 12px" id="perf-av">?</div>
+      <div style="font-size:17px;font-weight:700" id="perf-n">—</div>
+      <div class="xs mu" id="perf-e">—</div>
+    </div>
+    <div class="card">
+      <div class="lbl" style="margin-bottom:12px">información personal</div>
+      <div class="fg"><label class="fl">Nombre completo</label><input type="text" id="ed-n" autocomplete="name"/></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" id="ed-e" inputmode="email"/></div>
+      <div class="fg"><label class="fl">WhatsApp</label><input type="tel" id="ed-w" inputmode="tel" placeholder="+56 9 XXXX XXXX"/></div>
+      <div class="fg"><label class="fl">Universidad o instituto <span style="color:var(--re)">*</span></label><div id="isw-perf"></div><div class="err" id="isw-perf-err" style="display:none">Selecciona o escribe tu institución</div><div id="isw-perf-pill" style="display:none"></div></div>
+      <div class="fg" style="margin-bottom:0"><label class="fl">Carrera o programa</label><input type="text" id="ed-u" placeholder="Ej: Arquitectura, Ing. Civil, Diseño"/></div>
+    </div>
+    <div class="card">
+      <div class="lbl" style="margin-bottom:12px">datos bancarios (precargados en tus cobros)</div>
+      <div class="fg"><label class="fl">Banco</label>
+        <select id="ed-banco"><option value="">Seleccionar banco</option><option>Banco Estado</option><option>Banco de Chile</option><option>Santander</option><option>BCI</option><option>Scotiabank</option><option>Banco Falabella</option></select>
+      </div>
+      <div class="fg"><label class="fl">Tipo de cuenta</label>
+        <select id="ed-tipo"><option value="">Seleccionar tipo</option><option>Cuenta corriente</option><option>Cuenta vista</option><option>Cuenta RUT</option><option>Cuenta de ahorro</option></select>
+      </div>
+      <div class="fg"><label class="fl">Número de cuenta</label><input type="text" id="ed-cta" inputmode="numeric" placeholder="12345678"/></div>
+      <div class="fg" style="margin-bottom:0"><label class="fl">RUT</label><input type="text" id="ed-rut" placeholder="12.345.678-9"/></div>
+    </div>
+    <button class="btn-p" id="btn-gp" onclick="guardarPerf()">Guardar cambios</button>
+    <button class="btn-s" onclick="nav('s-pricing')" id="btn-plan-perf" style="margin-top:4px">Ver planes →</button>
+    <button class="btn-ghost" onclick="cerrar()">Cerrar sesión</button>
+  </div>
+  <nav class="bot-nav">
+    <button class="bni" onclick="botNav('s-home',this)"><i class="ti ti-home"></i><span>Inicio</span></button>
+    <button class="bni" onclick="botNav('s-dashboard',this)"><i class="ti ti-chart-bar"></i><span>Dashboard</span></button>
+    <button class="bni on" onclick="botNav('s-perfil',this)"><i class="ti ti-user"></i><span>Perfil</span></button>
+  </nav>
+</div>
+
+<div id="s-crear" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Crear proyecto</h2></div>
+  <div class="content">
+    <div class="fg"><label class="fl">Nombre del proyecto</label><input type="text" id="cp-n" placeholder="Ej: Maqueta Estructuras"/></div>
+    <div class="fg"><label class="fl">Ramo / Asignatura</label><input type="text" id="cp-r" placeholder="Ej: Taller 3"/></div>
+    <div class="fg"><label class="fl">Fecha de entrega (deadline académico)</label><input type="date" id="cp-f"/></div>
+    <div class="divider" style="margin:16px 0"></div>
+    <div class="lbl" style="margin-bottom:6px">integrantes</div>
+    <div class="card" style="background:var(--indi);border-color:#C7D2FE;padding:10px 14px;margin-bottom:12px"><div class="xs" style="color:var(--indd)">Al menos un contacto por persona — WhatsApp o email. Los recordatorios van por ambos canales si están disponibles.</div></div>
+    <div id="cp-ints"></div>
+    <div class="xs mu" style="margin-bottom:8px">Tu cuenta se agrega automáticamente como Admin</div>
+    <button class="btn-s" style="border-style:dashed;margin-top:4px" onclick="addInt()">+ Agregar integrante</button>
+    <button class="btn-p" onclick="crearProyecto()" style="margin-top:16px">Crear proyecto →</button>
+  </div>
+</div>
+
+<div id="s-proyecto" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2 id="pt">Proyecto</h2><span class="chip chip-r xs" id="pd"></span></div>
+  <div class="content">
+    <div class="sg">
+      <div class="sc"><div class="lbl">recaudado</div><div style="font-size:18px;font-weight:700;color:var(--g)" id="pr-r">$0</div></div>
+      <div class="sc"><div class="lbl">pendiente</div><div style="font-size:18px;font-weight:700;color:var(--re)" id="pr-p">$0</div></div>
+    </div>
+    <div class="prog" style="height:8px;margin-bottom:4px"><div class="prog-f" id="pr-prog" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px" class="xs mu"><span id="pr-pct">0%</span><span id="pr-tot">$0</span></div>
+    <div class="np-wrap">
+      <button class="np on" id="tp-i" onclick="stab('i')">Integrantes</button>
+      <button class="np" id="tp-g" onclick="stab('g')">Gastos</button>
+      <button class="np" id="tp-r" onclick="stab('r')">Recordatorios</button>
+    </div>
+    <div id="pp-i"></div>
+    <div id="pp-g" style="display:none"></div>
+    <div id="pp-r" style="display:none">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:10px">escalado al deadline académico</div>
+        <div style="display:flex;gap:10px;margin-bottom:12px"><div><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="fw sm">Inmediato al registrar</div><div class="xs mu">WA + Email con boleta y link de pago</div></div></div>
+        <div style="display:flex;gap:10px;margin-bottom:12px"><div><div class="tl-dot" style="background:#60A5FA"></div><div class="tl-line"></div></div><div><div class="fw sm">5 días antes del deadline</div><div class="xs mu">WA + Email · recordatorio suave</div></div></div>
+        <div style="display:flex;gap:10px;margin-bottom:12px"><div><div class="tl-dot" style="background:var(--ye)"></div><div class="tl-line"></div></div><div><div class="fw sm">3 días antes del deadline</div><div class="xs mu">WA + Email · urgencia media</div></div></div>
+        <div style="display:flex;gap:10px"><div><div class="tl-dot" style="background:var(--re)"></div></div><div><div class="fw sm">48h antes de la entrega</div><div class="xs mu">WA + Email · urgente · asunto destacado</div></div></div>
+        <div class="xs mu" style="margin-top:10px;padding-top:10px;border-top:0.5px solid var(--bo)">El deudor detiene los recordatorios marcando "Ya pagué" desde cualquier canal.</div>
+      </div>
+      <div class="card" style="background:var(--gi);border-color:#A7F3D0" id="canales-act"></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-gasto-det" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2 id="gd-t">Detalle</h2></div>
+  <div class="content">
+    <div id="gd-boleta"></div>
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+        <div><div style="font-size:26px;font-weight:700;color:var(--g)" id="gd-m">$0</div><div class="xs mu" id="gd-f">—</div></div>
+        <div id="gd-chip"></div>
+      </div>
+      <div class="divider"></div>
+      <div id="gd-local"></div>
+      <div class="sm mu" id="gd-desc"></div>
+    </div>
+    <div class="lbl" style="margin-bottom:8px">división exacta por integrante</div>
+    <div class="card" style="padding:8px 14px" id="gd-div"></div>
+    <div class="card" style="background:var(--gi);border-color:#A7F3D0;padding:10px 14px"><div class="xs" style="color:var(--gd)">Registrado por <span class="fw" id="gd-pag"></span> · todos los integrantes pueden ver este comprobante.</div></div>
+  </div>
+</div>
+
+<div id="s-registrar" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Registrar gasto</h2></div>
+  <div class="content">
+    <div class="fg"><label class="fl">Monto total ($)</label><input type="number" id="rg-m" placeholder="0" inputmode="numeric" oninput="updP()"/></div>
+    <div class="fg"><label class="fl">Descripción (opcional)</label><input type="text" id="rg-d" placeholder="Ej: materiales maderera"/></div>
+    <div class="fg"><label class="fl">Local donde se compró (opcional)</label><input type="text" id="rg-l" placeholder="Ej: Maderera San Pedro"/></div>
+    <div class="fg"><label class="fl">Fecha límite de pago</label><input type="date" id="rg-f"/></div>
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:12px">
+      <div style="padding:12px 14px;border-bottom:0.5px solid var(--bo)"><div class="fw sm">Comprobante del gasto</div><div class="xs mu" style="margin-top:2px">La boleta se mostrará al deudor antes de pagar</div></div>
+      <div style="padding:12px 14px" id="bol-area">
+        <div style="background:var(--bg);border:1.5px dashed var(--bo);border-radius:var(--rs);padding:20px;text-align:center;cursor:pointer" onclick="simBol()" id="bol-drop">
+          <div style="font-size:24px;color:var(--g);margin-bottom:6px"><i class="ti ti-upload" aria-hidden="true"></i></div>
+          <div class="fw sm" style="color:var(--g)">Agregar foto de boleta</div>
+          <div class="xs mu" style="margin-top:3px">Foto · escáner · captura</div>
+        </div>
+      </div>
+      <div id="bol-ok" style="padding:0 14px 12px;display:none"><div class="row"><span class="chip chip-g">Boleta adjunta</span><span class="xs mu" style="margin-left:6px">boleta.jpg</span><span class="xs" style="color:var(--re);cursor:pointer;margin-left:auto" onclick="qBol()">Quitar</span></div></div>
+    </div>
+    <div class="card" style="padding:10px 14px"><div class="tog-w"><div><div class="fw sm">División igual</div><div class="xs mu" id="rg-pl">$0 c/u</div></div><div class="tog" id="tog-d" onclick="this.classList.toggle('off');updP()"></div></div></div>
+    <div class="card" style="padding:10px 14px"><div class="lbl" style="margin-bottom:8px">vista previa</div><div id="rg-prev"></div></div>
+    <button class="btn-p" onclick="confirmarG()" style="margin-top:8px">Confirmar y notificar →</button>
+  </div>
+</div>
+
+<div id="s-confirmacion" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Notificaciones enviadas</h2></div>
+  <div class="content">
+    <div style="text-align:center;padding:16px 0 20px">
+      <div class="big-ico" style="margin:0 auto 14px"><i class="ti ti-check" style="font-size:32px;color:var(--gd)" aria-hidden="true"></i></div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:4px">Gasto registrado</div>
+      <div class="sm mu" id="conf-msg"></div>
+    </div>
+    <div id="conf-notifs"></div>
+    <div class="card" style="background:var(--gi);border-color:#A7F3D0;padding:12px 14px">
+      <div class="lbl" style="margin-bottom:8px;color:var(--gd)">próximos recordatorios automáticos</div>
+      <div style="display:flex;gap:10px;margin-bottom:8px"><div><div class="tl-dot" style="background:#60A5FA;width:8px;height:8px;border-radius:50%;margin-top:5px"></div></div><div class="xs" style="color:var(--gd)">5 días antes del deadline · WA + Email</div></div>
+      <div style="display:flex;gap:10px;margin-bottom:8px"><div><div class="tl-dot" style="background:var(--ye);width:8px;height:8px;border-radius:50%;margin-top:5px"></div></div><div class="xs" style="color:var(--gd)">3 días antes · urgencia media</div></div>
+      <div style="display:flex;gap:10px"><div><div class="tl-dot" style="background:var(--re);width:8px;height:8px;border-radius:50%;margin-top:5px"></div></div><div class="xs" style="color:var(--gd)">48h antes · urgente</div></div>
+    </div>
+    <button class="btn-p" onclick="irProy()">Ver proyecto →</button>
+  </div>
+</div>
+
+<div id="s-deudor" class="screen">
+  <div style="background:var(--w);padding:14px 16px;border-bottom:0.5px solid var(--bo);text-align:center;box-shadow:var(--sh)">
+    <div style="font-size:16px;font-weight:800;color:var(--g);letter-spacing:-0.5px">cuadra</div>
+    <div class="xs mu">Sin registro ni descarga</div>
+  </div>
+  <div class="content">
+    <div style="text-align:center;padding:16px 0">
+      <div class="avatar av-r" style="width:56px;height:56px;font-size:16px;margin:0 auto 10px" id="dav">?</div>
+      <div style="font-size:17px;font-weight:700" id="dn">—</div>
+      <div class="sm mu" style="margin-top:2px">Debes por <span class="fw" style="color:var(--t)" id="dg">—</span></div>
+      <div style="font-size:42px;font-weight:800;color:var(--g);margin:14px 0;letter-spacing:-1px" id="dm">$0</div>
+      <span class="chip chip-r" id="dv">Vence —</span>
+    </div>
+    <div class="card" id="d-comp" style="border:2px solid var(--g);padding:0;overflow:hidden;margin-bottom:12px">
+      <div style="padding:10px 14px;border-bottom:0.5px solid var(--bo);background:var(--gi)"><div class="row"><span class="chip chip-g">Comprobante adjunto</span><span class="xs mu" id="d-local" style="margin-left:auto">—</span></div></div>
+      <div class="bsim" style="height:110px;gap:6px;padding:12px">
+        <div class="rlines"><div class="rline dk"></div><div class="rline"></div><div class="rline dk"></div><div class="rline"></div><div class="rline tot" style="margin-top:6px"></div></div>
+        <div class="xs fw" style="color:var(--gd)" id="d-local-sim">—</div>
+      </div>
+      <div style="padding:8px 14px;background:var(--gi)"><div class="xs" style="color:var(--gd)">Puedes ver exactamente en qué se gastó antes de pagar.</div></div>
+    </div>
+    <div class="card" id="d-nocomp" style="display:none;background:var(--yei);border-color:#FDE68A"><div class="xs" style="color:var(--yed)">Sin comprobante adjunto para este gasto.</div></div>
+    <div class="card">
+      <div class="lbl" style="margin-bottom:10px">datos bancarios de <span id="d-pag" class="fw" style="color:var(--t)">—</span></div>
+      <div class="copy-row" onclick="cp('Banco Estado','ct-b')"><div><div class="xs mu">Banco</div><div class="fw sm" id="d-banco">Banco Estado</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="ct-b">Copiar</span></div>
+      <div class="copy-row" onclick="cp('Cuenta corriente','ct-tc')"><div><div class="xs mu">Tipo de cuenta</div><div class="fw sm" id="d-tipo">Cuenta corriente</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="ct-tc">Copiar</span></div>
+      <div class="copy-row" onclick="cp('12345678','ct-c')"><div><div class="xs mu">Número de cuenta</div><div class="fw sm" id="d-cta">12345678</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="ct-c">Copiar</span></div>
+      <div class="copy-row" onclick="cp('19.234.567-8','ct-r')"><div><div class="xs mu">RUT</div><div class="fw sm" id="d-rut">19.234.567-8</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="ct-r">Copiar</span></div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-bottom:10px">
+      <button class="btn-pagado" onclick="nav('s-pagado')"><i class="ti ti-check" style="font-size:22px" aria-hidden="true"></i><span>Ya pagué</span></button>
+    </div>
+    <button class="btn-ghost" style="min-height:48px" onclick="nav('s-estado')">Ver estado del grupo</button>
+    <div class="xs mu" style="text-align:center;margin-top:12px;padding-bottom:8px">Sin registro · sin descarga · powered by cuadra</div>
+  </div>
+</div>
+
+<div id="s-pagado" class="screen">
+  <div class="cw">
+    <div class="big-ico" style="width:80px;height:80px;font-size:36px"><i class="ti ti-check" style="font-size:36px;color:var(--gd)" aria-hidden="true"></i></div>
+    <div style="font-size:22px;font-weight:700;margin-bottom:6px">Pago confirmado</div>
+    <div class="sm mu" style="margin-bottom:4px">El pagador fue notificado</div>
+    <div class="xs mu" style="margin-bottom:28px;text-align:center">Los recordatorios se detuvieron automáticamente</div>
+    <button class="btn-s" style="max-width:280px" onclick="nav('s-estado')">Ver estado del grupo →</button>
+    <div class="xs mu" style="margin-top:16px">powered by cuadra</div>
+  </div>
+</div>
+
+<div id="s-estado" class="screen">
+  <div style="background:var(--w);padding:14px 16px;border-bottom:0.5px solid var(--bo);box-shadow:var(--sh)">
+    <div class="row"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><div><div style="font-size:15px;font-weight:700;color:var(--g)">Estado del grupo</div><div class="xs mu">Solo lectura · sin registro</div></div></div>
+  </div>
+  <div class="content">
+    <div style="margin-bottom:14px"><div class="fw" style="font-size:17px" id="et">—</div><div class="sm mu" id="ei">—</div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px" class="sm"><span class="mu">Total a recaudar</span><span class="fw" id="etot">$0</span></div><div class="prog" style="height:9px"><div class="prog-f" id="ep" style="width:0%"></div></div><div style="display:flex;justify-content:space-between;margin-top:5px" class="xs"><span style="color:var(--g)" id="er">$0</span><span style="color:var(--re)" id="epend">$0</span></div></div>
+    <div class="lbl" style="margin-bottom:8px">integrantes</div>
+    <div class="card" style="padding:8px 14px" id="e-ints"></div>
+    <div class="lbl" style="margin-bottom:8px;margin-top:4px">transparencia de gastos</div>
+    <div class="card" style="padding:8px 14px" id="e-comp"></div>
+    <div class="xs mu" style="text-align:center;margin-top:10px;border-top:0.5px solid var(--bo);padding-top:10px">Actualización en tiempo real · solo lectura</div>
+  </div>
+</div>
+
+<div id="s-demo" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Demo interactiva</h2><span class="chip chip-i xs">Paso <span id="demo-n">1</span>/5</span></div>
+  <div style="display:flex;gap:4px;padding:10px 16px;background:var(--w);border-bottom:0.5px solid var(--bo)">
+    <div style="flex:1;height:4px;border-radius:2px;transition:.3s" id="ds1"></div>
+    <div style="flex:1;height:4px;border-radius:2px;background:var(--bo);transition:.3s" id="ds2"></div>
+    <div style="flex:1;height:4px;border-radius:2px;background:var(--bo);transition:.3s" id="ds3"></div>
+    <div style="flex:1;height:4px;border-radius:2px;background:var(--bo);transition:.3s" id="ds4"></div>
+    <div style="flex:1;height:4px;border-radius:2px;background:var(--bo);transition:.3s" id="ds5"></div>
+  </div>
+  <div class="content" id="demo-c" style="padding-bottom:80px"></div>
+  <div style="padding:12px 16px;background:var(--w);border-top:0.5px solid var(--bo);display:flex;gap:8px">
+    <button id="demo-prev-btn" class="btn-ghost" style="flex:1;margin:0;min-height:44px" onclick="prevD()">← Anterior</button>
+    <button id="demo-next-btn" class="btn-p" style="flex:2;margin:0;min-height:44px" onclick="nextD()">Siguiente →</button>
+  </div>
+</div>
+
+<!-- PLANES -->
+<div id="s-pricing" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Elige tu plan</h2></div>
+  <div class="content" style="padding-bottom:24px">
+    <div style="text-align:center;margin-bottom:20px"><div class="fw" style="font-size:17px;margin-bottom:4px">Empieza gratis. Crece cuando quieras.</div><div class="xs mu">Sin tarjeta para el plan gratis.</div></div>
+    <div class="card" style="margin-bottom:8px">
+      <div class="lbl" style="margin-bottom:8px">Plan Gratis</div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-1px;margin-bottom:2px">$0</div>
+      <div class="xs mu" style="margin-bottom:14px">Para siempre</div>
+      <div style="border-top:0.5px solid var(--bo);padding-top:10px">
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>3 proyectos activos simultáneos</span></div>
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>Hasta 4 integrantes por proyecto</span></div>
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>División automática partes iguales</span></div>
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>Recordatorio inicial al registrar gasto</span></div>
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>Datos bancarios precargados en el link</span></div>
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>Vista del estado del grupo por link</span></div>
+        <div class="plan-feature"><i class="ti ti-check" style="color:var(--g);font-size:15px"></i><span>Badge de pagador confiable en perfil</span></div>
+        <div class="plan-feature"><i class="ti ti-x" style="color:var(--muli);font-size:15px"></i><span class="mu">Sin recordatorios escalados automáticos</span></div>
+        <div class="plan-feature"><i class="ti ti-x" style="color:var(--muli);font-size:15px"></i><span class="mu">Sin comprobantes de boleta</span></div>
+      </div>
+      <button class="btn-s" style="margin-top:14px" onclick="elegirPlan('free')">Empezar gratis</button>
+    </div>
+    <div class="card" style="border:2px solid var(--g);position:relative;margin-top:22px">
+      <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap">Más popular</div>
+      <div class="lbl" style="margin-bottom:8px">Plan Premium</div>
+      <div style="font-size:30px;font-weight:800;letter-spacing:-1px;margin-bottom:2px">$4.990</div>
+      <div class="xs" style="color:var(--gd);font-weight:600;margin-bottom:2px">por semestre</div>
+      <div class="xs mu" style="margin-bottom:14px">Menos de $1.000 al mes</div>
+      <div style="border-top:0.5px solid var(--bo);padding-top:10px">
+        <div class="plan-feature"><i class="ti ti-infinity" style="color:var(--g);font-size:15px"></i><span><strong>Proyectos ilimitados</strong> simultáneos</span></div>
+        <div class="plan-feature"><i class="ti ti-users" style="color:var(--g);font-size:15px"></i><span><strong>Hasta 12 integrantes</strong> por proyecto</span></div>
+        <div class="plan-feature"><i class="ti ti-adjustments" style="color:var(--g);font-size:15px"></i><span>División igual y por <strong>% personalizado</strong></span></div>
+        <div class="plan-feature"><i class="ti ti-bell-ringing" style="color:var(--g);font-size:15px"></i><span><strong>Recordatorios escalados</strong> WA + email al deadline</span></div>
+        <div class="plan-feature"><i class="ti ti-receipt" style="color:var(--g);font-size:15px"></i><span><strong>Comprobantes de boleta</strong> con foto y local</span></div>
+        <div class="plan-feature"><i class="ti ti-building-bank" style="color:var(--g);font-size:15px"></i><span>Datos bancarios precargados en el link</span></div>
+        <div class="plan-feature"><i class="ti ti-history" style="color:var(--g);font-size:15px"></i><span>Historial completo por proyecto y semestre</span></div>
+        <div class="plan-feature"><i class="ti ti-share" style="color:var(--g);font-size:15px"></i><span>Estado del grupo en tiempo real con link</span></div>
+        <div class="plan-feature"><i class="ti ti-shield-check" style="color:var(--g);font-size:15px"></i><span>Badge de pagador confiable en perfil</span></div>
+        <div class="plan-feature"><i class="ti ti-headset" style="color:var(--g);font-size:15px"></i><span>Soporte prioritario</span></div>
+      </div>
+      <button class="btn-prem" style="margin-top:14px" onclick="elegirPlan('premium')">Activar por $4.990 este semestre →</button>
+    </div>
+    <div class="card" style="margin-top:8px">
+      <div class="fw sm" style="margin-bottom:10px">Preguntas frecuentes</div>
+      <div class="faq-item"><div class="faq-q" onclick="faqToggle(this)"><span>¿Puedo cambiar de plan?</span><i class="ti ti-chevron-down" style="font-size:16px;color:var(--mu);transition:transform .2s"></i></div><div class="faq-a">Sí, en cualquier momento. Si bajas a Gratis, mantienes Premium hasta fin del semestre pagado. Tus datos siempre se conservan.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="faqToggle(this)"><span>¿Cómo se cobra el Premium?</span><i class="ti ti-chevron-down" style="font-size:16px;color:var(--mu);transition:transform .2s"></i></div><div class="faq-a">Con tarjeta, transferencia bancaria o Khipu. El semestral se paga una sola vez y cubre 6 meses. Te avisamos 7 días antes de vencer por WA y correo.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="faqToggle(this)"><span>¿Qué pasa si no renuevo?</span><i class="ti ti-chevron-down" style="font-size:16px;color:var(--mu);transition:transform .2s"></i></div><div class="faq-a">Recibirás: "Tu plan Premium vence en 7 días. Renueva por $4.990 y sigue sin perseguir a nadie." Tus proyectos y datos se mantienen, solo pierdes las funciones Premium.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="faqToggle(this)"><span>¿Funciona sin conexión?</span><i class="ti ti-chevron-down" style="font-size:16px;color:var(--mu);transition:transform .2s"></i></div><div class="faq-a">El registro de gastos guarda copia local. Las notificaciones y actualizaciones en tiempo real requieren conexión.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGO PREMIUM -->
+<div id="s-pago" class="screen">
+  <div class="topbar"><button class="nb" onclick="back()"><i class="ti ti-arrow-left"></i></button><h2>Activar Premium</h2></div>
+  <div class="content" style="padding-bottom:24px">
+    <div class="card" style="background:linear-gradient(135deg,var(--gi),#D1FAE5);border-color:#A7F3D0;padding:14px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-star-filled" style="color:#fff;font-size:20px"></i></div>
+        <div class="f1"><div class="fw" style="color:var(--gd)">Plan Premium CUADRA</div><div class="xs" style="color:var(--gd)">1 semestre · menos de $1.000 al mes</div></div>
+        <div style="font-size:20px;font-weight:800;color:var(--gd)">$4.990</div>
+      </div>
+      <div style="font-size:12px;color:var(--gd);line-height:1.8">✓ Proyectos ilimitados &nbsp;·&nbsp; ✓ 12 integrantes &nbsp;·&nbsp; ✓ Recordatorios WA+Email<br>✓ Comprobantes de boleta &nbsp;·&nbsp; ✓ Historial completo &nbsp;·&nbsp; ✓ Soporte prioritario</div>
+    </div>
+    <div class="np-wrap" id="pay-tab-wrap">
+      <button class="np on" id="pt-card" onclick="showPayTab('card')">💳 Tarjeta</button>
+      <button class="np" id="pt-transfer" onclick="showPayTab('transfer')">🏦 Transferencia</button>
+      <button class="np" id="pt-khipu" onclick="showPayTab('khipu')">⚡ Khipu</button>
+    </div>
+    <div id="pay-card">
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <div style="background:#1A1F71;color:#fff;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700">VISA</div>
+        <div style="background:#EB001B;color:#fff;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700">MC</div>
+        <div style="background:#003087;color:#fff;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700">Redcompra</div>
+      </div>
+      <div class="fg"><label class="fl">Número de tarjeta</label><div style="position:relative"><input type="text" id="card-num" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"/><i class="ti ti-credit-card" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:18px;pointer-events:none"></i></div></div>
+      <div class="fg"><label class="fl">Nombre en la tarjeta</label><input type="text" id="card-name" placeholder="COMO APARECE EN LA TARJETA" style="text-transform:uppercase" autocomplete="cc-name"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="fg"><label class="fl">Vencimiento MM/AA</label><input type="text" id="card-exp" inputmode="numeric" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"/></div>
+        <div class="fg"><label class="fl">CVV <i class="ti ti-lock" style="font-size:12px;color:var(--mu)"></i></label><input type="text" id="card-cvv" inputmode="numeric" placeholder="123" maxlength="4"/></div>
+      </div>
+    </div>
+    <div id="pay-transfer" style="display:none">
+      <div class="card" style="padding:12px 14px">
+        <div class="lbl" style="margin-bottom:10px">datos bancarios de cuadra</div>
+        <div class="copy-row" onclick="cpy('Banco Estado','cpy-banco')"><div><div class="xs mu">Banco</div><div class="fw sm">Banco Estado</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cpy-banco">Copiar</span></div>
+        <div class="copy-row" onclick="cpy('12.345.678-9','cpy-rut')"><div><div class="xs mu">RUT</div><div class="fw sm">12.345.678-9</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cpy-rut">Copiar</span></div>
+        <div class="copy-row" onclick="cpy('0001234567890','cpy-cta')"><div><div class="xs mu">Cuenta corriente</div><div class="fw sm">0001234567890</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cpy-cta">Copiar</span></div>
+        <div class="copy-row" onclick="cpy('pagos@cuadra.app','cpy-em')"><div><div class="xs mu">Email de confirmación</div><div class="fw sm">pagos@cuadra.app</div></div><span style="font-size:12px;color:var(--g);font-weight:600" id="cpy-em">Copiar</span></div>
+      </div>
+      <div class="card" style="background:var(--indi);border-color:#C7D2FE;padding:10px 14px"><div class="xs" style="color:var(--indd)">Envía el comprobante a pagos@cuadra.app con asunto "Premium – [tu email]". Activamos tu cuenta en menos de 2 horas hábiles y te enviamos el correo de confirmación.</div></div>
+      <button class="btn-prem" onclick="confirmarPago('transfer')" style="margin-top:4px">Ya transferí — activar mi cuenta →</button>
+    </div>
+    <div id="pay-khipu" style="display:none">
+      <div class="card" style="text-align:center;padding:24px 16px">
+        <div style="font-size:40px;margin-bottom:10px">⚡</div>
+        <div class="fw sm" style="margin-bottom:4px">Pago directo desde tu banco</div>
+        <div class="xs mu" style="margin-bottom:16px">Sin tarjeta. Khipu inicia el pago desde tu app bancaria directamente.</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+          <span style="background:#F1F5F9;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600">BancoEstado</span>
+          <span style="background:#F1F5F9;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600">Banco de Chile</span>
+          <span style="background:#F1F5F9;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600">Santander</span>
+          <span style="background:#F1F5F9;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600">BCI y más</span>
+        </div>
+        <button class="btn-prem" onclick="confirmarPago('khipu')">Pagar $4.990 con Khipu →</button>
+      </div>
+    </div>
+    <div id="pay-card-btn">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 8px">
+        <span style="font-size:11px;color:var(--mu);display:flex;align-items:center;gap:4px"><i class="ti ti-lock" style="font-size:14px"></i> SSL seguro</span>
+        <span style="font-size:11px;color:var(--mu)">Pago encriptado</span>
+        <span style="font-size:11px;color:var(--mu)">Datos protegidos</span>
+      </div>
+      <button class="btn-prem" onclick="confirmarPago('card')">Activar mi Premium ahora →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ÉXITO PREMIUM -->
+<div id="s-pago-ok" class="screen">
+  <div class="cw" style="padding-bottom:40px">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--gi);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:40px">🎉</div>
+    <div style="font-size:22px;font-weight:700;margin-bottom:6px" id="pago-ok-title">¡Bienvenida a Premium!</div>
+    <div class="sm mu" style="margin-bottom:24px" id="pago-ok-sub">Tu cuenta está activa</div>
+    <div class="card" style="width:100%;background:var(--gi);border-color:#A7F3D0;text-align:left;padding:14px">
+      <div class="fw sm" style="color:var(--gd);margin-bottom:8px">Resumen del plan</div>
+      <div style="font-size:13px;color:var(--gd);line-height:1.9" id="pago-ok-resumen"></div>
+    </div>
+    <button class="btn-p" style="max-width:280px;margin-top:20px" onclick="irAApp()">Ir a mi cuenta →</button>
+  </div>
+</div>
+
+<div id="modal-upgrade" class="modal-overlay hidden">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--gi);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px">🚀</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:6px" id="modal-title">Necesitas Premium</div>
+      <div class="sm mu" id="modal-body">Activa Premium para desbloquear esta función.</div>
+    </div>
+    <div class="card" style="background:var(--gi);border-color:#A7F3D0;padding:12px 14px;margin-bottom:4px">
+      <div class="xs" style="color:var(--gd);line-height:1.9">✓ Proyectos ilimitados &nbsp;·&nbsp; ✓ 12 integrantes<br>✓ Recordatorios escalados WA + email<br>✓ Comprobantes de boleta con foto</div>
+    </div>
+    <div style="text-align:center;margin:12px 0 4px"><span style="font-size:22px;font-weight:800">$4.990</span><span class="mu sm"> / semestre &nbsp;·&nbsp; menos de $1.000 al mes</span></div>
+    <button class="btn-prem" onclick="nav('s-pricing');closeModal()">Ver Plan Premium →</button>
+    <button class="btn-ghost" onclick="closeModal()">Ahora no</button>
+  </div>
+</div>
+
+<script>
+var S={user:null,proyectos:[],cP:null,cG:null,bol:false,plan:'free'};
+var hist=[],cur='s-land';
+
+function ini(n){if(!n)return'?';var p=n.trim().split(' ');return p.length>1?(p[0][0]+p[p.length-1][0]).toUpperCase():n.slice(0,2).toUpperCase();}
+function fmt(n){return'$'+Math.round(n).toLocaleString('es-CL');}
+function avC(i){return['av-g','av-i','av-y','av-r','av-u'][i%5];}
+function avS(i){return[36,36,36,36,36][0];}
+
+function _show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0;}}
+
+function nav(id){
+  if(cur===id)return;hist.push(cur);_show(id);cur=id;
+  var m={
+    's-dashboard':rdDB,'s-perfil':rdPerf,'s-home':rdHome,
+    's-proyecto':function(){if(S.cP!=null)rdProy();},
+    's-crear':initCrear,'s-registrar':initReg,
+    's-registro':function(){setTimeout(initRegistro,30);},
+    's-gasto-det':rdGD,'s-estado':rdEstado,
+    's-pricing':function(){},'s-pago':function(){showPayTab('card');},'s-pago-ok':function(){}
+  };
+  if(m[id])m[id]();
+}
+function back(){if(!hist.length)return;var p=hist.pop();_show(p);cur=p;var m={'s-home':rdHome,'s-proyecto':function(){if(S.cP!=null)rdProy();},'s-dashboard':rdDB,'s-gasto-det':rdGD,'s-estado':rdEstado};if(m[p])m[p]();}
+function botNav(id,el){document.querySelectorAll('.bni').forEach(function(b){b.classList.remove('on');});el.classList.add('on');if(cur===id)return;hist=[];cur=id;_show(id);var m={'s-dashboard':rdDB,'s-perfil':rdPerf,'s-home':rdHome};if(m[id])m[id]();}
+
+var rS=0,rD={nombre:'',email:'',wa:'',uni:'',carrera:''};
+function initRegistro(){rS=0;rdReg();}
+function rdReg(){
+  var dots=document.getElementById('reg-dots'),lbl=document.getElementById('reg-lbl');
+  if(!dots)return;
+  dots.innerHTML=['','',''].map(function(x,i){return'<div class="step-dot'+(i<rS?' done':i===rS?' active':'')+'"></div>';}).join('');
+  lbl.textContent=(rS+1)+'/3';
+  var p=document.getElementById('reg-panel');
+  if(rS===0){
+    p.innerHTML='<div style="font-size:20px;font-weight:700;margin-bottom:6px">Tu cuenta en cuadra</div><div class="sm mu" style="margin-bottom:20px">Solo tu nombre y email para empezar. Gratis.</div><div class="fg"><label class="fl">Nombre completo</label><input type="text" id="r-n" autocomplete="name" placeholder="Ej: Camila Torres" value="'+escH(rD.nombre)+'"/></div><div class="fg"><label class="fl">Email</label><input type="email" id="r-e" inputmode="email" autocomplete="email" placeholder="tu@email.cl" value="'+escH(rD.email)+'"/></div><button class="btn-p" onclick="rNext()">Siguiente <i class="ti ti-arrow-right"></i></button><button class="btn-ghost" onclick="back()">Volver</button>';
+  } else if(rS===1){
+    p.innerHTML='<div style="font-size:20px;font-weight:700;margin-bottom:6px">Contraseña y contacto</div><div class="sm mu" style="margin-bottom:20px">Tu WhatsApp y email reciben recordatorios de deudas.</div><div class="fg"><label class="fl">Contraseña</label><input type="password" id="r-p" autocomplete="new-password" placeholder="Mínimo 6 caracteres"/></div><div class="fg"><label class="fl">WhatsApp (opcional)</label><input type="tel" id="r-w" inputmode="tel" autocomplete="tel" placeholder="+56 9 XXXX XXXX" value="'+escH(rD.wa)+'"/></div><button class="btn-p" onclick="rNext()">Siguiente <i class="ti ti-arrow-right"></i></button><button class="btn-ghost" onclick="rPrev()">← Atrás</button>';
+  } else {
+    p.innerHTML='<div style="font-size:20px;font-weight:700;margin-bottom:6px">Tu universidad</div><div class="sm mu" style="margin-bottom:20px">Aparecerá en tu perfil y en los grupos de proyecto.</div><div class="fg"><label class="fl">Universidad o instituto <span style="color:var(--re)">*</span></label><div id="isw-reg"></div><div class="err" id="isw-reg-err" style="display:none">Selecciona o escribe tu institución para continuar</div></div><div class="fg"><label class="fl">Carrera o programa</label><input type="text" id="r-c" placeholder="Ej: Arquitectura, Ing. Civil, Diseño" value="'+escH(rD.carrera)+'"/></div><div class="card" style="background:var(--gi);border-color:#A7F3D0;padding:10px 14px;margin-bottom:4px"><div class="xs" style="color:var(--gd)">Se mostrará en el perfil del proyecto para que tus compañeros sepan de qué institución eres.</div></div><button class="btn-p" onclick="finReg()">Crear mi cuenta →</button><button class="btn-ghost" onclick="rPrev()">← Atrás</button>';
+    setTimeout(function(){iswMake('isw-reg',rD.uni,null);},30);
+  }
+}
+function rNext(){
+  if(rS===0){var n=document.getElementById('r-n').value.trim(),e=document.getElementById('r-e').value.trim();if(!n||!e.includes('@')){alert('Completa nombre y email válido.');return;}rD.nombre=n;rD.email=e;}
+  else if(rS===1){var pp=document.getElementById('r-p').value;if(pp.length<6){alert('Mínimo 6 caracteres.');return;}rD.wa=document.getElementById('r-w').value.trim();}
+  rS++;rdReg();
+}
+function rPrev(){rS--;rdReg();}
+function finReg(){
+  var wid=ISW['isw-reg'];
+  if(!wid||!wid.val){
+    var ti=document.getElementById('isw-trigger-isw-reg');if(ti)ti.classList.add('err-state');
+    var er=document.getElementById('isw-reg-err');if(er)er.style.display='block';
+    return;
+  }
+  rD.uni=wid.val;rD.carrera=(document.getElementById('r-c')||{}).value||'';
+  S.user={nombre:rD.nombre,email:rD.email,wa:rD.wa,uni:rD.uni,carrera:rD.carrera,banco:'Banco Estado',tipo:'Cuenta corriente',cta:'12345678',rut:'19.234.567-8'};
+  S.proyectos=[];rdHome();nav('s-home');
+}
+
+function doLogin(){
+  var e=document.getElementById('l-e').value.trim(),p=document.getElementById('l-p').value,ok=true;
+  if(!e||!e.includes('@')){document.getElementById('l-ee').style.display='block';ok=false;}else document.getElementById('l-ee').style.display='none';
+  if(p.length<6){document.getElementById('l-pe').style.display='block';ok=false;}else document.getElementById('l-pe').style.display='none';
+  if(!ok)return;
+  var n=e.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+  S.user={nombre:n,email:e,wa:'',banco:'Banco Estado',tipo:'Cuenta corriente',cta:'12345678',rut:'19.234.567-8'};S.proyectos=[];rdHome();nav('s-home');
+}
+function cerrar(){S.user=null;S.proyectos=[];hist=[];cur='s-land';_show('s-land');}
+
+function rdHome(){
+  if(!S.user)return;
+  document.getElementById('home-av').textContent=ini(S.user.nombre);
+  document.getElementById('home-g').textContent='Hola, '+S.user.nombre.split(' ')[0];
+  var planTxt=S.plan==='premium'?'Plan Premium activo':'Plan Gratis · '+S.proyectos.length+'/1 proyecto';
+  document.getElementById('home-s').innerHTML=planTxt+(S.plan==='premium'?' '+planBadge():'');
+  var c=document.getElementById('home-projs');
+  var nudge='';
+  if(S.plan==='free'&&S.proyectos.length>=3){
+    nudge='<div class="card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border-color:#FDE68A;padding:12px 14px;margin-bottom:12px;cursor:pointer" onclick="nav(\'s-pricing\')"><div class="row"><span style="font-size:20px">⚡</span><div class="f1"><div class="fw sm" style="color:#92400E">Activa Premium para proyectos ilimitados</div><div class="xs" style="color:#B45309;margin-top:2px">Comprobantes · recordatorios escalados · 12 integrantes</div></div><i class="ti ti-chevron-right" style="color:#B45309;font-size:16px"></i></div></div>';
+  }
+  if(!S.proyectos.length){c.innerHTML=nudge+'<div class="card-flat" style="text-align:center;padding:28px"><div class="mu sm">Aún no tienes proyectos</div><div class="xs mu" style="margin-top:4px">Crea el primero para empezar</div></div>';return;}
+  c.innerHTML=nudge+S.proyectos.map(function(p,i){
+    var rec=p.gastos.reduce(function(a,g){return a+g.recaudado;},0),tot=p.gastos.reduce(function(a,g){return a+g.monto;},0),pct=tot>0?Math.round(rec/tot*100):0;
+    var at=p.integrantes.filter(function(x){return x.estado==='atrasado';}).length;
+    var sc=p.gastos.filter(function(g){return!g.boleta;}).length;
+    return'<div class="proj-card" onclick="openProy('+i+')"><div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px"><div><div class="fw sm" style="font-size:15px">'+escH(p.nombre)+'</div><span class="tag" style="margin-top:4px">'+escH(p.ramo)+'</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">'+(at>0?'<span class="chip chip-r">'+at+' atrasado'+(at>1?'s':'')+'</span>':'<span class="chip chip-g">Al día</span>')+(sc>0?'<span class="chip chip-y">'+sc+' sin boleta</span>':'')+'</div></div><div class="xs mu" style="margin-bottom:6px">'+dT(p.fecha)+'</div><div class="prog"><div class="prog-f" style="width:'+pct+'%"></div></div><div style="display:flex;justify-content:space-between;margin-top:4px" class="xs mu"><span>'+fmt(rec)+'</span><span>'+fmt(tot)+'</span></div></div>';
+  }).join('');
+}
+function dT(f){if(!f)return'Sin fecha';var d=Math.ceil((new Date(f)-new Date())/86400000);return d<0?'Vencido':'Entrega: '+f+' · '+d+'d';}
+function openProy(i){S.cP=i;nav('s-proyecto');}
+
+function rdProy(){
+  var p=S.proyectos[S.cP];if(!p)return;
+  document.getElementById('pt').textContent=p.nombre;
+  var dias=Math.ceil((new Date(p.fecha)-new Date())/86400000);
+  document.getElementById('pd').textContent=dias>0?dias+'d':'Vencido';
+  var rec=p.gastos.reduce(function(a,g){return a+g.recaudado;},0),tot=p.gastos.reduce(function(a,g){return a+g.monto;},0),pct=tot>0?Math.round(rec/tot*100):0;
+  document.getElementById('pr-r').textContent=fmt(rec);document.getElementById('pr-p').textContent=fmt(tot-rec);
+  document.getElementById('pr-prog').style.width=pct+'%';document.getElementById('pr-pct').textContent=pct+'% recaudado';document.getElementById('pr-tot').textContent=fmt(tot)+' total';
+  document.getElementById('pp-i').innerHTML='<div class="card" style="padding:8px 14px">'+p.integrantes.map(function(x,i){var av=avC(i);var ch=x.estado==='pagado'?'chip-g':x.estado==='pendiente'?'chip-y':'chip-r';var ct=x.estado==='pagado'?'Pagado':'Pendiente';var bdr=i<p.integrantes.length-1?'border-bottom:0.5px solid var(--bo)':'';var tags=[];if(x.wa)tags.push('<span style="background:#DCFCE7;color:#166534;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600">WA</span>');if(x.email)tags.push('<span style="background:var(--indi);color:var(--indd);font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600">Email</span>');var uniSn=x.uni?iswShort(x.uni):'';var uniTag=uniSn?'<span class="uni-badge">'+escH(uniSn+(x.carrera?' · '+x.carrera:''))+'</span>':'';return'<div class="row" style="padding:10px 0;'+bdr+'"><div class="avatar '+av+'" style="width:38px;height:38px;font-size:13px">'+ini(x.nombre)+'</div><div class="f1"><div class="fw sm">'+escH(x.nombre)+'</div><div style="display:flex;gap:4px;margin-top:3px;flex-wrap:wrap">'+tags.join('')+uniTag+'</div></div><span class="chip '+ch+'">'+ct+'</span></div>';}).join('')+'</div><button class="btn-s" onclick="nav(\'s-estado\')">Compartir estado del grupo →</button>';
+  var gasH=p.gastos.length===0?'<div class="card-flat" style="text-align:center;padding:20px"><div class="mu sm">Sin gastos aún</div></div>':p.gastos.map(function(g,gi){var cb=g.boleta?'<span class="chip chip-g" style="font-size:10px">Boleta adjunta</span>':'<span class="chip chip-y" style="font-size:10px">Sin comprobante</span>';return'<div class="gasto-card" onclick="openG('+gi+')"><div class="row" style="margin-bottom:6px"><div style="width:40px;height:40px;border-radius:10px;background:var(--gi);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0"><i class="ti ti-receipt" style="color:var(--gd);font-size:20px" aria-hidden="true"></i></div><div class="f1"><div class="fw sm">'+g.desc+'</div><div style="display:flex;gap:4px;margin-top:3px;flex-wrap:wrap">'+cb+(g.local?'<span class="xs mu">'+g.local+'</span>':'')+'</div></div><div style="text-align:right"><div class="fw sm">'+fmt(g.monto)+'</div><div class="xs" style="color:var(--g)">'+fmt(Math.round(g.monto/p.integrantes.length))+' c/u</div></div></div></div>';}).join('');
+  document.getElementById('pp-g').innerHTML=gasH+'<button class="btn-p" style="margin-top:4px" onclick="nav(\'s-registrar\')">+ Registrar gasto</button>';
+  var ca=document.getElementById('canales-act');if(ca){ca.innerHTML='<div class="lbl" style="color:var(--gd);margin-bottom:8px">canales activos por integrante</div>'+p.integrantes.map(function(x){var cs=[];if(x.wa)cs.push('<span style="background:#DCFCE7;color:#166534;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px">WA: '+x.wa+'</span>');if(x.email)cs.push('<span style="background:var(--w);color:var(--indd);font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;border:0.5px solid var(--bo)">'+x.email+'</span>');return cs.length?'<div style="margin-bottom:8px"><div class="xs fw" style="color:var(--gd);margin-bottom:3px">'+x.nombre+'</div><div style="display:flex;gap:4px;flex-wrap:wrap">'+cs.join('')+'</div></div>':'';}).join('');}
+}
+function stab(t){['i','g','r'].forEach(function(k){document.getElementById('pp-'+k).style.display=k===t?'block':'none';document.getElementById('tp-'+k).className='np'+(k===t?' on':'');});}
+function openG(i){S.cG=i;nav('s-gasto-det');}
+
+function rdGD(){
+  var p=S.proyectos[S.cP];if(!p)return;var g=p.gastos[S.cG];if(!g)return;
+  var cu=Math.round(g.monto/p.integrantes.length);
+  document.getElementById('gd-t').textContent=g.desc||'Detalle';
+  document.getElementById('gd-m').textContent=fmt(g.monto);
+  document.getElementById('gd-f').textContent='Vence: '+(g.fecha||p.fecha);
+  var bw=document.getElementById('gd-boleta');
+  bw.innerHTML=g.boleta?'<div class="bsim" style="height:160px;border-radius:var(--rl);border:0.5px solid var(--bo);margin-bottom:12px;gap:8px"><div class="rlines" style="width:100px"><div class="rline dk"></div><div class="rline"></div><div class="rline dk"></div><div class="rline"></div><div class="rline tot" style="margin-top:8px"></div></div><div class="xs fw" style="color:var(--gd)">'+(g.local||'Comprobante adjunto')+'</div></div>':'<div style="height:90px;border-radius:var(--rl);border:1.5px dashed var(--bo);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;margin-bottom:12px;background:var(--bg)"><div class="xs mu">Sin comprobante adjunto</div></div>';
+  document.getElementById('gd-chip').innerHTML=g.boleta?'<span class="chip chip-g">Boleta adjunta</span>':'<span class="chip chip-y">Sin comprobante</span>';
+  var lw=document.getElementById('gd-local');lw.innerHTML=g.local?'<div class="row" style="gap:8px;margin-bottom:8px"><i class="ti ti-map-pin" style="font-size:18px;color:var(--g)" aria-hidden="true"></i><div><div class="fw sm">'+g.local+'</div><div class="xs mu">Local de compra</div></div></div>':'';
+  document.getElementById('gd-desc').textContent=g.desc||'';
+  document.getElementById('gd-div').innerHTML=p.integrantes.map(function(x,i){var av=avC(i);var ch=x.estado==='pagado'?'chip-g':'chip-y';var ct=x.estado==='pagado'?'Pagado':'Debe '+fmt(cu);var bdr=i<p.integrantes.length-1?'border-bottom:0.5px solid var(--bo)':'';return'<div class="row" style="padding:8px 0;'+bdr+'"><div class="avatar '+av+'" style="width:32px;height:32px;font-size:11px">'+ini(x.nombre)+'</div><div class="f1 fw sm">'+x.nombre+'</div><span class="chip '+ch+' xs">'+ct+'</span></div>';}).join('');
+  document.getElementById('gd-pag').textContent=S.user?S.user.nombre:'el pagador';
+}
+
+var cpIC=0;
+function initCrear(){['cp-n','cp-r','cp-f'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('cp-ints').innerHTML='';cpIC=0;addInt();addInt();}
+function addInt(){
+  if(cpIC>=7)return;var c=document.getElementById('cp-ints'),d=document.createElement('div');
+  d.className='int-card';var i=cpIC,av=avC(i+1);
+  d.innerHTML='<div class="row" style="margin-bottom:10px"><div class="avatar '+av+'" style="width:36px;height:36px;font-size:12px" id="av-'+i+'">?</div><div class="f1"><input placeholder="Nombre del integrante" id="cp-n-'+i+'" oninput="upAv('+i+')" style="font-size:16px"/></div></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div><label class="fl">WhatsApp</label><input type="tel" id="cp-w-'+i+'" inputmode="tel" placeholder="+56 9 XXXX XXXX"/></div><div><label class="fl">Email</label><input type="email" id="cp-e-'+i+'" inputmode="email" placeholder="correo@email.cl"/></div></div>';
+  c.appendChild(d);cpIC++;
+}
+function upAv(i){var n=document.getElementById('cp-n-'+i).value,av=document.getElementById('av-'+i);if(av)av.textContent=ini(n);}
+function crearProyecto(){
+  var nm=document.getElementById('cp-n').value.trim(),rm=document.getElementById('cp-r').value.trim(),fc=document.getElementById('cp-f').value;
+  if(!nm||!rm||!fc){alert('Completa nombre, ramo y fecha.');return;}
+  var activosActuales=S.proyectos.length;
+  if(S.plan==='free'&&activosActuales>=3){
+    document.getElementById('modal-title').textContent='Límite de proyectos alcanzado';
+    document.getElementById('modal-body').textContent='El plan Gratis permite 3 proyectos activos simultáneos. Activa Premium para proyectos ilimitados.';
+    document.getElementById('modal-upgrade').classList.remove('hidden');
+    return;
+  }
+  var ints=[{nombre:S.user.nombre,wa:S.user.wa||'',email:S.user.email||'',uni:S.user.uni||'',carrera:S.user.carrera||'',estado:'pagado',rol:'Admin'}];
+  for(var i=0;i<cpIC;i++){var n=document.getElementById('cp-n-'+i).value.trim(),w=document.getElementById('cp-w-'+i).value.trim(),e=document.getElementById('cp-e-'+i).value.trim();if(n){if(!w&&!e){alert(n+': ingresa al menos WhatsApp o email.');return;}ints.push({nombre:n,wa:w,email:e,estado:'pendiente',rol:'Observador'});}}
+  if(ints.length<2){alert('Agrega al menos un integrante más.');return;}
+  var limInt=S.plan==='free'?4:12;
+  if(ints.length>limInt){alert('El plan '+(S.plan==='free'?'Gratis permite máximo 4':'Premium permite máximo 12')+' integrantes.');return;}
+  S.proyectos.push({nombre:nm,ramo:rm,fecha:fc,integrantes:ints,gastos:[]});S.cP=S.proyectos.length-1;nav('s-proyecto');
+}
+
+function initReg(){var p=S.proyectos[S.cP];if(!p)return;['rg-m','rg-d','rg-l'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('rg-f').value=p.fecha||'';S.bol=false;document.getElementById('bol-drop').style.display='block';document.getElementById('bol-ok').style.display='none';updP();}
+function simBol(){S.bol=true;document.getElementById('bol-drop').style.display='none';document.getElementById('bol-ok').style.display='block';}
+function qBol(){S.bol=false;document.getElementById('bol-drop').style.display='block';document.getElementById('bol-ok').style.display='none';}
+function updP(){
+  var p=S.proyectos[S.cP];if(!p)return;
+  var m=parseFloat(document.getElementById('rg-m').value)||0,n=p.integrantes.length,cu=n>0?Math.round(m/n):0;
+  document.getElementById('rg-pl').textContent=n>0?fmt(cu)+' c/u ('+n+' personas)':'—';
+  document.getElementById('rg-prev').innerHTML=p.integrantes.map(function(x,i){return'<div class="row" style="margin-bottom:6px"><div class="avatar '+avC(i)+'" style="width:30px;height:30px;font-size:10px">'+ini(x.nombre)+'</div><div class="f1 sm fw5">'+x.nombre+'</div><span class="xs fw" style="color:var(--g)">'+fmt(cu)+'</span></div>';}).join('');
+}
+
+function confirmarG(){
+  var p=S.proyectos[S.cP];if(!p)return;
+  var m=parseFloat(document.getElementById('rg-m').value)||0;if(m<=0){alert('Ingresa un monto válido.');return;}
+  var desc=document.getElementById('rg-d').value.trim()||'Gasto',local=document.getElementById('rg-l').value.trim(),fecha=document.getElementById('rg-f').value;
+  var cu=Math.round(m/p.integrantes.length);
+  p.gastos.push({monto:m,desc:desc,local:local,fecha:fecha,boleta:S.bol,recaudado:cu});
+  var deudores=p.integrantes.filter(function(x){return x.rol!=='Admin';});
+  document.getElementById('conf-msg').textContent='Notificaciones enviadas a '+deudores.length+' persona'+(deudores.length!==1?'s':'');
+  var html=deudores.map(function(d){
+    var rows='';
+    if(d.wa){
+      var msg=encodeURIComponent('Hola '+d.nombre.split(' ')[0]+' 👋, debes '+fmt(cu)+' por "'+desc+'"'+(local?' ('+local+')':'')+' en el proyecto '+p.nombre+'. Vence: '+fecha+'.'+(S.bol?' Comprobante adjunto en el link.':'')+' Pagar: cuadra.app/p/'+d.nombre.replace(/\s/g,''));
+      var num=d.wa.replace(/[^0-9]/g,'');
+      var link=num.length>7?'https://wa.me/'+num+'?text='+msg:'#';
+      rows+='<div class="notif-wrap nw-wa"><div class="nh-wa"><div style="width:26px;height:26px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0">W</div><div style="color:#166534"><div class="fw xs">WhatsApp enviado</div><div class="xs" style="opacity:.8">→ '+d.wa+'</div></div><a href="'+link+'" style="margin-left:auto;font-size:12px;color:#166534;font-weight:700;text-decoration:none">Abrir →</a></div><div class="nb-body"><div class="xs mu" style="margin-bottom:4px">Hola '+d.nombre.split(' ')[0]+' 👋</div><div class="sm">Debes <span class="fw" style="color:var(--g)">'+fmt(cu)+'</span> por <span class="fw">"'+desc+'"</span>'+(local?' en '+local:'')+'. Vence: '+fecha+'.</div>'+(S.bol?'<div class="xs fw" style="color:var(--gd);margin-top:4px">Comprobante adjunto en el link</div>':'')+'<div style="margin-top:8px;color:var(--ind);font-size:12px;font-weight:600">→ cuadra.app/p/'+d.nombre.replace(/\s/g,'')+'</div></div></div>';}
+    if(d.email){rows+='<div class="notif-wrap nw-em"><div class="nh-em"><div style="width:26px;height:26px;border-radius:50%;background:var(--ind);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">@</div><div style="color:var(--indd)"><div class="fw xs">Email enviado</div><div class="xs" style="opacity:.8">→ '+d.email+'</div></div></div><div class="nb-body"><div class="email-prev"><div class="xs mu fw" style="margin-bottom:6px">Asunto: Tienes una deuda en CUADRA — '+p.nombre+'</div><div class="sm">Hola <span class="fw">'+d.nombre.split(' ')[0]+'</span>, tienes un pago pendiente.</div><div style="background:var(--gi);border-radius:8px;padding:10px;margin:8px 0;border:0.5px solid #A7F3D0"><div class="xs mu">Monto a pagar</div><div style="font-size:20px;font-weight:700;color:var(--g)">'+fmt(cu)+'</div></div><div class="xs mu" style="margin-bottom:4px">'+desc+(local?' · '+local:'')+(fecha?' · vence '+fecha:'')+'</div><div style="background:var(--g);color:#fff;text-align:center;padding:11px;border-radius:8px;font-weight:700;font-size:13px;margin-top:8px">Pagar ahora →</div><div class="xs mu" style="margin-top:6px;text-align:center">Marca "Ya pagué" para detener los recordatorios</div></div></div></div>';}
+    if(!d.wa&&!d.email){rows='<div class="card" style="background:var(--yei);border-color:#FDE68A;padding:10px 14px"><div class="xs" style="color:var(--yed)">'+d.nombre+' sin contacto configurado</div></div>';}
+    return'<div style="margin-bottom:16px"><div class="row" style="margin-bottom:6px"><div class="avatar '+avC(0)+'" style="width:28px;height:28px;font-size:10px">'+ini(d.nombre)+'</div><div class="fw sm">'+d.nombre+'</div></div>'+rows+'</div>';
+  }).join('');
+  document.getElementById('conf-notifs').innerHTML=html;
+  nav('s-confirmacion');
+}
+function irProy(){_show('s-proyecto');cur='s-proyecto';rdProy();}
+
+function rdEstado(){
+  var p=S.proyectos[S.cP];if(!p)return;
+  var rec=p.gastos.reduce(function(a,g){return a+g.recaudado;},0),tot=p.gastos.reduce(function(a,g){return a+g.monto;},0),pct=tot>0?Math.round(rec/tot*100):0;
+  document.getElementById('et').textContent=p.nombre;document.getElementById('ei').textContent='Entrega: '+p.fecha+' · '+p.ramo;
+  document.getElementById('etot').textContent=fmt(tot);document.getElementById('ep').style.width=pct+'%';
+  document.getElementById('er').textContent=fmt(rec)+' recaudado ('+pct+'%)';document.getElementById('epend').textContent=fmt(tot-rec)+' pendiente';
+  document.getElementById('e-ints').innerHTML=p.integrantes.map(function(x,i){var ch=x.estado==='pagado'?'chip-g':x.estado==='pendiente'?'chip-y':'chip-r';var ct=x.estado==='pagado'?'Pagado':'Pendiente';var bdr=i<p.integrantes.length-1?'border-bottom:0.5px solid var(--bo)':'';return'<div class="row" style="padding:9px 0;'+bdr+'"><div class="avatar '+avC(i)+'" style="width:36px;height:36px;font-size:12px">'+ini(x.nombre)+'</div><div class="f1 fw sm">'+x.nombre+'</div><span class="chip '+ch+'">'+ct+'</span></div>';}).join('');
+  document.getElementById('e-comp').innerHTML=p.gastos.length===0?'<div class="xs mu">Sin gastos registrados</div>':p.gastos.map(function(g){return'<div class="row" style="padding:8px 0;border-bottom:0.5px solid var(--bo)"><div class="f1"><div class="fw sm">'+g.desc+'</div><div class="xs mu">'+(g.local||'Sin local')+'</div></div><span class="chip '+(g.boleta?'chip-g':'chip-y')+' xs">'+(g.boleta?'Boleta adjunta':'Sin comprobante')+'</span></div>';}).join('');
+}
+
+function rdDB(){
+  var ps=S.proyectos;
+  var rec=ps.reduce(function(a,p){return a+p.gastos.reduce(function(b,g){return b+g.recaudado;},0);},0);
+  var tot=ps.reduce(function(a,p){return a+p.gastos.reduce(function(b,g){return b+g.monto;},0);},0);
+  var ng=ps.reduce(function(a,p){return a+p.gastos.length;},0),nb=ps.reduce(function(a,p){return a+p.gastos.filter(function(g){return g.boleta;}).length;},0);
+  document.getElementById('db-r').textContent=fmt(rec);document.getElementById('db-p').textContent=fmt(tot-rec);document.getElementById('db-n').textContent=ps.length;document.getElementById('db-b').textContent=ng>0?Math.round(nb/ng*100)+'%':'—';
+  var bars=document.getElementById('db-bars'),lbls=document.getElementById('db-lbls');
+  if(!ps.length){bars.innerHTML='<div class="mu xs" style="align-self:center">Sin proyectos</div>';lbls.innerHTML='';return;}
+  var mx=Math.max.apply(null,ps.map(function(p){return p.gastos.reduce(function(a,g){return a+g.monto;},0);}));
+  bars.innerHTML=ps.map(function(p){var t=p.gastos.reduce(function(a,g){return a+g.monto;},0),r=p.gastos.reduce(function(a,g){return a+g.recaudado;},0);var hT=mx>0?Math.round(t/mx*70):4,hR=mx>0?Math.round(r/mx*70):2;return'<div style="flex:1;display:flex;flex-direction:column;align-items:center"><div style="width:100%;border-radius:4px 4px 0 0;background:var(--bo);height:'+hT+'px;display:flex;align-items:flex-end"><div style="width:100%;border-radius:4px 4px 0 0;background:var(--g);height:'+hR+'px"></div></div></div>';}).join('');
+  lbls.innerHTML=ps.map(function(p){return'<div style="flex:1;text-align:center;font-size:10px;color:var(--mu)">'+p.nombre.split(' ')[0]+'</div>';}).join('');
+  document.getElementById('db-comp').innerHTML=ps.reduce(function(a,p){return a.concat(p.gastos.map(function(g){return'<div class="row" style="padding:7px 0;border-bottom:0.5px solid var(--bo)"><div class="f1"><div class="fw sm">'+g.desc+'</div><div class="xs mu">'+p.nombre+'</div></div><span class="chip '+(g.boleta?'chip-g':'chip-y')+' xs">'+(g.boleta?'Boleta':'Sin boleta')+'</span></div>';}));},[]).join('')||'<div class="xs mu">Sin gastos</div>';
+}
+
+function rdPerf(){
+  if(!S.user)return;
+  document.getElementById('perf-av').textContent=ini(S.user.nombre);
+  document.getElementById('perf-n').innerHTML=escH(S.user.nombre)+(S.plan==='premium'?' <span class="badge-premium"><i class="ti ti-star-filled" style="font-size:10px"></i> Premium</span>':'');
+  document.getElementById('perf-e').textContent=S.user.email;
+  document.getElementById('ed-n').value=S.user.nombre;document.getElementById('ed-e').value=S.user.email;document.getElementById('ed-w').value=S.user.wa||'';
+  document.getElementById('ed-u').value=S.user.carrera||'';
+  document.getElementById('ed-banco').value=S.user.banco||'';document.getElementById('ed-tipo').value=S.user.tipo||'';document.getElementById('ed-cta').value=S.user.cta||'';document.getElementById('ed-rut').value=S.user.rut||'';
+  var pb=document.getElementById('btn-plan-perf');if(pb){pb.textContent=S.plan==='premium'?'Plan Premium activo ✓':'Activar Premium →';pb.style.color=S.plan==='premium'?'var(--gd)':'';}
+  setTimeout(function(){
+    iswMake('isw-perf',S.user.uni||'',function(v){
+      var p=document.getElementById('isw-perf-pill');
+      if(p){p.style.display=v?'block':'none';p.innerHTML=v?'<div class="isw-pill"><i class="ti ti-building" style="font-size:13px" aria-hidden="true"></i>'+escH(v)+'</div>':'';}
+    });
+  },30);
+}
+function guardarPerf(){
+  if(!S.user)return;
+  var wid=ISW['isw-perf'];
+  if(!wid||!wid.val){
+    var ti=document.getElementById('isw-trigger-isw-perf');if(ti)ti.classList.add('err-state');
+    var er=document.getElementById('isw-perf-err');if(er)er.style.display='block';
+    return;
+  }
+  S.user.nombre=document.getElementById('ed-n').value.trim()||S.user.nombre;S.user.email=document.getElementById('ed-e').value.trim()||S.user.email;S.user.wa=document.getElementById('ed-w').value.trim();
+  S.user.uni=wid.val;S.user.carrera=document.getElementById('ed-u').value.trim();
+  S.user.banco=document.getElementById('ed-banco').value;S.user.tipo=document.getElementById('ed-tipo').value;S.user.cta=document.getElementById('ed-cta').value.trim();S.user.rut=document.getElementById('ed-rut').value.trim();
+  rdPerf();rdHome();var btn=document.getElementById('btn-gp');btn.textContent='Guardado ✓';btn.style.background='var(--gd)';setTimeout(function(){btn.textContent='Guardar cambios';btn.style.background='var(--g)';},1800);
+}
+function cp(txt,id){var el=document.getElementById(id);if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});if(el){el.textContent='Copiado';setTimeout(function(){el.textContent='Copiar';},1500);}}
+
+var dI=0;
+var dS=[
+  {n:1,title:'Tu proyecto activo',tip:'Valentina pagó los materiales y registró el gasto con boleta adjunta. Todo el grupo lo ve en tiempo real sin preguntar.',html:'<div class="proj-card" style="cursor:default"><div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px"><div><div class="fw sm" style="font-size:15px">Maqueta Estructuras</div><span class="tag">Taller 3</span></div><span class="chip chip-r">1 atrasado</span></div><div class="xs mu" style="margin-bottom:6px">Entrega: 23 mayo · 4 días</div><div class="prog"><div class="prog-f" style="width:50%"></div></div><div style="display:flex;justify-content:space-between;margin-top:4px" class="xs mu"><span>$25.000</span><span>$50.000 total</span></div></div><div class="card" style="padding:8px 14px"><div class="row" style="padding:8px 0;border-bottom:0.5px solid var(--bo)"><div class="avatar av-g" style="width:36px;height:36px;font-size:12px">VR</div><div class="f1"><div class="fw sm">Valentina Rojas</div><div class="xs mu">Registró $38.000 · boleta adjunta</div></div><span class="chip chip-g">Pagador</span></div><div class="row" style="padding:8px 0;border-bottom:0.5px solid var(--bo)"><div class="avatar av-i" style="width:36px;height:36px;font-size:12px">DM</div><div class="f1 fw sm">Diego Muñoz</div><span class="chip chip-g">Pagado</span></div><div class="row" style="padding:8px 0;border-bottom:0.5px solid var(--bo)"><div class="avatar av-y" style="width:36px;height:36px;font-size:12px">CT</div><div class="f1 fw sm">Camila Torres</div><span class="chip chip-y">Pendiente</span></div><div class="row" style="padding:8px 0"><div class="avatar av-r" style="width:36px;height:36px;font-size:12px">MV</div><div class="f1 fw sm">Matías Vera</div><span class="chip chip-r">Atrasado</span></div></div>'},
+  {n:2,title:'Estado del grupo en tiempo real',tip:'Todos ven quién pagó y quién debe sin preguntar en el grupo. La barra de progreso se actualiza en tiempo real.',html:'<div class="card"><div class="fw sm" style="margin-bottom:4px;font-size:15px">Maqueta Estructuras · Taller 3</div><div class="xs mu" style="margin-bottom:10px">Entrega: 23 mayo</div><div class="prog" style="height:9px"><div class="prog-f" style="width:50%"></div></div><div style="display:flex;justify-content:space-between;margin-bottom:14px" class="xs"><span style="color:var(--g);font-weight:600">50% · $25.000</span><span style="color:var(--re)">$25.000 pendiente</span></div><div class="row" style="margin-bottom:10px"><div class="avatar av-g" style="width:32px;height:32px;font-size:11px">VR</div><div class="f1 sm fw5">Valentina Rojas</div><span class="chip chip-g">Pagado</span></div><div class="row" style="margin-bottom:10px"><div class="avatar av-i" style="width:32px;height:32px;font-size:11px">DM</div><div class="f1 sm fw5">Diego Muñoz</div><span class="chip chip-g">Pagado</span></div><div class="row" style="margin-bottom:10px"><div class="avatar av-y" style="width:32px;height:32px;font-size:11px">CT</div><div class="f1 sm fw5">Camila Torres</div><span class="chip chip-y">Pendiente</span></div><div class="row"><div class="avatar av-r" style="width:32px;height:32px;font-size:11px">MV</div><div class="f1 sm fw5">Matías Vera</div><span class="chip chip-r">Atrasado +10d</span></div></div>'},
+  {n:3,title:'Camila recibió WA + email',tip:'Al registrar el gasto, Cuadra envía simultáneamente WhatsApp y correo a cada deudor con el comprobante incluido.',html:'<div class="notif-wrap nw-wa"><div class="nh-wa"><div style="width:26px;height:26px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">W</div><div style="color:#166534"><div class="fw xs">WhatsApp enviado</div><div class="xs" style="opacity:.8">→ +56 9 8234 5678</div></div></div><div class="nb-body"><div class="sm">Hola <span class="fw">Camila</span> 👋 Debes <span class="fw" style="color:var(--g)">$9.500</span> por "Materiales maderera" (Maderera San Pedro). Vence: 23 mayo. <span class="fw" style="color:var(--gd)">Comprobante adjunto.</span></div><div style="margin-top:8px;color:var(--ind);font-size:12px;font-weight:700">→ cuadra.app/p/CamilaTorres</div></div></div><div class="notif-wrap nw-em" style="margin-top:8px"><div class="nh-em"><div style="width:26px;height:26px;border-radius:50%;background:var(--ind);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">@</div><div style="color:var(--indd)"><div class="fw xs">Email enviado</div><div class="xs" style="opacity:.8">→ camila@udc.cl</div></div></div><div class="nb-body"><div class="email-prev"><div class="xs mu fw" style="margin-bottom:6px">Asunto: Tienes una deuda en CUADRA — Maqueta Estructuras</div><div class="sm">Hola <span class="fw">Camila</span>, tienes un pago pendiente.</div><div style="background:var(--gi);border-radius:8px;padding:10px;margin:8px 0;border:0.5px solid #A7F3D0"><div class="xs mu">Monto a pagar</div><div style="font-size:20px;font-weight:700;color:var(--g)">$9.500</div></div><div style="background:var(--g);color:#fff;text-align:center;padding:10px;border-radius:8px;font-weight:700;font-size:13px">Pagar ahora →</div></div></div></div>'},
+  {n:4,title:'Camila paga por link',tip:'Camila abre el link, ve la boleta, copia los datos bancarios del pagador y confirma su pago. Sin app ni registro.',html:'<div style="text-align:center;padding:12px 0"><div class="avatar av-y" style="width:52px;height:52px;font-size:15px;margin:0 auto 8px">CT</div><div class="fw" style="font-size:16px">Camila Torres</div><div class="sm mu">Materiales maderera</div><div style="font-size:38px;font-weight:800;color:var(--g);margin:12px 0;letter-spacing:-1px">$9.500</div></div><div class="card" style="border:2px solid var(--g);padding:0;overflow:hidden;margin-bottom:10px"><div style="padding:8px 14px;background:var(--gi);border-bottom:0.5px solid var(--bo)"><span class="chip chip-g">Comprobante adjunto · Maderera San Pedro</span></div><div class="bsim" style="height:80px;gap:4px;padding:10px"><div class="rlines" style="width:80px"><div class="rline dk"></div><div class="rline"></div><div class="rline tot"></div></div></div></div><div class="card" style="padding:10px 14px"><div class="copy-row" style="margin-bottom:4px"><div><div class="xs mu">Banco</div><div class="fw sm">Banco Estado</div></div><span style="font-size:12px;color:var(--g);font-weight:700">Copiar</span></div><div class="copy-row"><div><div class="xs mu">Nº cuenta</div><div class="fw sm">12345678</div></div><span style="font-size:12px;color:var(--g);font-weight:700">Copiar</span></div></div><div style="display:flex;justify-content:center"><button class="btn-pagado" onclick="nextD()" style="max-width:300px"><i class="ti ti-check" style="font-size:22px"></i><span>Ya pagué</span></button></div>'},
+  {n:5,title:'Estado actualizado en tiempo real',tip:'El grupo ve al instante que Camila pagó. Los recordatorios se detienen. Valentina recibe notificación. Todo sin mensajes manuales.',html:'<div class="card"><div class="fw sm" style="color:var(--g);margin-bottom:10px">Camila pagó — grupo actualizado</div><div class="prog" style="height:9px"><div class="prog-f" style="width:75%"></div></div><div style="display:flex;justify-content:space-between;margin-bottom:14px" class="xs"><span style="color:var(--g);font-weight:600">75% · $37.500</span><span style="color:var(--re)">$12.500 pendiente</span></div><div class="row" style="margin-bottom:10px"><div class="avatar av-g" style="width:32px;height:32px;font-size:11px">VR</div><div class="f1 sm fw5">Valentina Rojas</div><span class="chip chip-g">Pagado</span></div><div class="row" style="margin-bottom:10px"><div class="avatar av-g" style="width:32px;height:32px;font-size:11px">CT</div><div class="f1 sm fw5">Camila Torres</div><span class="chip chip-g">Pagado</span></div><div class="row"><div class="avatar av-r" style="width:32px;height:32px;font-size:11px">MV</div><div class="f1 sm fw5">Matías Vera</div><span class="chip chip-r">Atrasado</span></div></div><button class="btn-p" onclick="nav(\'s-registro\')">Crear mi cuenta y empezar →</button><button class="btn-s" onclick="back()">Volver al inicio</button>'}
+];
+
+function startDemo(){dI=0;rdDemo();nav('s-demo');}
+function nextD(){if(dI<4){dI++;rdDemo();}}
+function prevD(){if(dI>0){dI--;rdDemo();}}
+function rdDemo(){
+  var s=dS[dI];
+  document.getElementById('demo-n').textContent=s.n;
+  for(var i=1;i<=5;i++){var el=document.getElementById('ds'+i);el.style.background=i<s.n?'var(--g)':i===s.n?'var(--ind)':'var(--bo)';}
+  document.getElementById('demo-c').innerHTML='<div style="background:var(--indi);border-radius:var(--rl);padding:14px 16px;margin-bottom:14px;border:0.5px solid #C7D2FE"><div class="xs fw" style="color:var(--indd);margin-bottom:3px">Paso '+s.n+' de 5 — '+s.title+'</div><div class="sm" style="color:var(--indd);line-height:1.6">'+s.tip+'</div></div>'+s.html;
+  var prevBtn=document.getElementById('demo-prev-btn');var nextBtn=document.getElementById('demo-next-btn');
+  if(prevBtn)prevBtn.style.display=dI===0?'none':'flex';
+  if(nextBtn){nextBtn.textContent=dI===4?'Finalizar demo ✓':'Siguiente →';nextBtn.style.display=dI===4?'none':'flex';}
+}
+
+var UNIS=[
+  'Universidad de Concepción (UdeC)',
+  'Universidad del Desarrollo (UDD)',
+  'Universidad Católica de la Santísima Concepción (UCSC)',
+  'Universidad Andrés Bello (UNAB)',
+  'Universidad San Sebastián (USS)',
+  'Universidad Autónoma de Chile',
+  'Universidad de las Américas (UDLA)',
+  'Universidad Pedro de Valdivia',
+  'Universidad Adventista de Chile (UNACH)',
+  'Universidad Santo Tomás sede Concepción',
+  'Universidad Tecnológica de Chile INACAP',
+  'INACAP Concepción',
+  'Duoc UC Concepción',
+  'AIEP Concepción',
+  'Instituto Profesional Santo Tomás Concepción',
+  'IPG Concepción',
+  'IPCHILE Concepción',
+  'CFT San Agustín',
+  'CFT ENAC',
+  'CFT CENCO',
+  'CFT Lota Arauco'
+];
+var UNI_ABREVS={'Universidad de Concepción (UdeC)':'UdeC','Universidad del Desarrollo (UDD)':'UDD','Universidad Católica de la Santísima Concepción (UCSC)':'UCSC','Universidad Andrés Bello (UNAB)':'UNAB','Universidad San Sebastián (USS)':'USS','Universidad Autónoma de Chile':'U. Autónoma','Universidad de las Américas (UDLA)':'UDLA','Universidad Pedro de Valdivia':'U. Pedro de Valdivia','Universidad Adventista de Chile (UNACH)':'UNACH','Universidad Santo Tomás sede Concepción':'U. Santo Tomás','Universidad Tecnológica de Chile INACAP':'INACAP','INACAP Concepción':'INACAP','Duoc UC Concepción':'Duoc UC','AIEP Concepción':'AIEP','Instituto Profesional Santo Tomás Concepción':'Santo Tomás','IPG Concepción':'IPG','IPCHILE Concepción':'IPCHILE','CFT San Agustín':'San Agustín','CFT ENAC':'ENAC','CFT CENCO':'CENCO','CFT Lota Arauco':'Lota Arauco'};
+function iswShort(v){return UNI_ABREVS[v]||(v?v.split(' ').slice(0,2).join(' '):'');}
+function escH(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+var ISW={};
+function iswMake(cid,initVal,onChange){
+  var c=document.getElementById(cid);if(!c)return;
+  ISW[cid]={val:initVal||'',open:false,onChange:onChange||null};
+  c.innerHTML=iswHTML(cid,ISW[cid].val);
+  document.addEventListener('click',function iswClose(e){var w=document.getElementById('isw-w-'+cid);if(w&&!w.contains(e.target))iswClose2(cid);});
+  if(initVal)iswApplyPill(cid);
+}
+function iswHTML(cid,val){
+  return'<div class="isw" id="isw-w-'+cid+'">'
+    +'<input class="isw-input'+(val?' has-val':'')+'" id="isw-trigger-'+cid+'" readonly value="'+escH(val)+'" placeholder="Seleccionar institución..." onclick="iswToggle(\''+cid+'\')" aria-label="Seleccionar institución"/>'
+    +(val?'<button class="isw-clr" onclick="iswClear(\''+cid+'\')" aria-label="Limpiar selección"><i class="ti ti-x" style="font-size:13px"></i></button>'
+         :'<i class="ti ti-chevron-down isw-arrow" id="isw-arr-'+cid+'"></i>')
+    +'<div class="isw-drop" id="isw-drop-'+cid+'">'
+    +'<div class="isw-srch"><i class="ti ti-search"></i><input type="text" id="isw-q-'+cid+'" placeholder="Escribe para filtrar..." oninput="iswFilter(\''+cid+'\')" autocomplete="off" autocorrect="off" spellcheck="false"/></div>'
+    +'<div class="isw-list" id="isw-list-'+cid+'"></div>'
+    +'</div></div>';
+}
+function iswToggle(cid){ISW[cid]&&ISW[cid].open?iswClose2(cid):iswOpen(cid);}
+function iswOpen(cid){
+  if(!ISW[cid])return;
+  ISW[cid].open=true;
+  var drop=document.getElementById('isw-drop-'+cid),arr=document.getElementById('isw-arr-'+cid);
+  if(drop)drop.classList.add('open');if(arr)arr.classList.add('open');
+  iswRenderList(cid,'');
+  setTimeout(function(){var q=document.getElementById('isw-q-'+cid);if(q){q.value='';q.focus();}},60);
+}
+function iswClose2(cid){
+  if(!ISW[cid])return;
+  ISW[cid].open=false;
+  var drop=document.getElementById('isw-drop-'+cid),arr=document.getElementById('isw-arr-'+cid);
+  if(drop)drop.classList.remove('open');if(arr)arr.classList.remove('open');
+}
+function iswFilter(cid){var q=document.getElementById('isw-q-'+cid);iswRenderList(cid,q?q.value:'');}
+function iswRenderList(cid,q){
+  var list=document.getElementById('isw-list-'+cid);if(!list)return;
+  q=(q||'').trim();var ql=q.toLowerCase();
+  var filtered=UNIS.filter(function(u){return u.toLowerCase().indexOf(ql)>=0;});
+  var exact=UNIS.some(function(u){return u.toLowerCase()===ql;});
+  var cur=ISW[cid]?ISW[cid].val:'';
+  var html='';
+  if(!filtered.length&&!q){html='<div class="isw-empty">Escribe para buscar...</div>';}
+  else if(!filtered.length&&q){
+    html='<div class="isw-item add-opt" onclick="iswSelect(\''+cid+'\',\''+escH(q)+'\')"><i class="ti ti-plus" style="font-size:15px;flex-shrink:0"></i><div>Agregar "<span style="text-decoration:underline">'+escH(q)+'</span>"</div></div>';
+  } else {
+    var re=q?new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'):null;
+    html=filtered.slice(0,9).map(function(u){
+      var disp=re?u.replace(re,'<span style="background:#FEF08A;border-radius:2px;color:#713F12">$1</span>'):escH(u);
+      return'<div class="isw-item" onclick="iswSelect(\''+cid+'\',\''+escH(u)+'\')">'
+        +'<i class="ti ti-building" style="font-size:15px;color:var(--mu);flex-shrink:0"></i>'
+        +'<div class="f1">'+disp+'</div>'
+        +(cur===u?'<i class="ti ti-check" style="font-size:15px;color:var(--g)"></i>':'')
+        +'</div>';
+    }).join('');
+    if(q&&!exact)html+='<div class="isw-item add-opt" onclick="iswSelect(\''+cid+'\',\''+escH(q)+'\')">'
+      +'<i class="ti ti-plus" style="font-size:15px;flex-shrink:0"></i><div>Agregar "<span style="text-decoration:underline">'+escH(q)+'</span>"</div></div>';
+  }
+  list.innerHTML=html;
+}
+function iswSelect(cid,val){
+  if(!ISW[cid])return;
+  ISW[cid].val=val;iswClose2(cid);
+  var trigger=document.getElementById('isw-trigger-'+cid);
+  if(trigger){trigger.value=val;trigger.classList.add('has-val');trigger.classList.remove('err-state');}
+  var wrap=document.getElementById('isw-w-'+cid);
+  if(wrap){var old=wrap.querySelector('.isw-arrow,.isw-clr');if(old){var clr=document.createElement('button');clr.className='isw-clr';clr.setAttribute('aria-label','Limpiar');clr.innerHTML='<i class="ti ti-x" style="font-size:13px"></i>';clr.onclick=function(){iswClear(cid);};old.replaceWith(clr);}}
+  var er=document.getElementById('isw-'+cid.replace('isw-','')+'-err');if(er)er.style.display='none';
+  iswApplyPill(cid);
+  if(ISW[cid].onChange)ISW[cid].onChange(val);
+}
+function iswClear(cid){
+  if(!ISW[cid])return;ISW[cid].val='';
+  var trigger=document.getElementById('isw-trigger-'+cid);if(trigger){trigger.value='';trigger.classList.remove('has-val');}
+  var wrap=document.getElementById('isw-w-'+cid);
+  if(wrap){var old=wrap.querySelector('.isw-clr');if(old){var arr=document.createElement('i');arr.className='ti ti-chevron-down isw-arrow';arr.id='isw-arr-'+cid;old.replaceWith(arr);}}
+  iswApplyPill(cid);
+  if(ISW[cid].onChange)ISW[cid].onChange('');
+}
+function iswApplyPill(cid){
+  var val=ISW[cid]?ISW[cid].val:'';
+  if(cid==='isw-perf'){
+    var pp=document.getElementById('isw-perf-pill');
+    if(pp){pp.style.display=val?'block':'none';pp.innerHTML=val?'<div class="isw-pill"><i class="ti ti-building" style="font-size:13px"></i>'+escH(val)+'</div>':'';}
+  }
+}
+
+var pricingMode='sem';
+function elegirPlan(plan){
+  if(plan==='premium'){nav('s-pago');}
+  else{nav('s-registro');}
+}
+function showPayTab(t){
+  ['card','transfer','khipu'].forEach(function(k){
+    document.getElementById('pay-'+k).style.display=k===t?'block':'none';
+    document.getElementById('pt-'+k).className='np'+(k===t?' on':'');
+  });
+  var cb=document.getElementById('pay-card-btn');if(cb)cb.style.display=t==='card'?'block':'none';
+}
+function fmtCard(el){var v=el.value.replace(/\D/g,'').slice(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function fmtExp(el){var v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.slice(0,2)+'/'+v.slice(2,4);el.value=v;}
+function confirmarPago(method){
+  S.plan='premium';
+  var exp=new Date(Date.now()+180*24*60*60*1000);
+  S.premiumExpiry=exp.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+  var nom=S.user?S.user.nombre.split(' ')[0]:'';
+  document.getElementById('pago-ok-title').textContent='¡Bienvenid'+(nom&&nom.slice(-1).toLowerCase()==='a'?'a':'o')+' a Premium'+(nom?' '+nom:'')+'!';
+  document.getElementById('pago-ok-sub').textContent=method==='transfer'?'Tu cuenta se activará cuando confirmemos la transferencia (menos de 2 horas hábiles). Te enviaremos un correo de confirmación.':'Tu cuenta está activa ahora mismo.';
+  document.getElementById('pago-ok-resumen').innerHTML='Plan Premium CUADRA · 1 semestre<br>Válido hasta: <strong>'+S.premiumExpiry+'</strong><br><br>Proyectos ilimitados · 12 integrantes<br>Recordatorios WA+Email · Comprobantes · Historial';
+  nav('s-pago-ok');
+}
+function irAApp(){if(S.user){rdHome();nav('s-home');}else{nav('s-registro');}}
+function activarPlan(p){S.plan=p;if(p==='premium'){alert('¡Plan Premium activado!');}back();}
+
+
+function closeModal(){document.getElementById('modal-upgrade').classList.add('hidden');}
+function faqToggle(el){var a=el.nextElementSibling,ic=el.querySelector('i');if(a.classList.contains('open')){a.classList.remove('open');ic.style.transform='rotate(0deg)';}else{a.classList.add('open');ic.style.transform='rotate(180deg)';}}
+function showUpgradeModal(t,b){document.getElementById('modal-title').textContent=t||'Necesitas Premium';document.getElementById('modal-body').textContent=b||'Activa Premium para desbloquear esta función.';document.getElementById('modal-upgrade').classList.remove('hidden');}
+function cpy(txt,id){var el=document.getElementById(id);if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});if(el){el.textContent='Copiado';setTimeout(function(){el.textContent='Copiar';},1500);}}
+
+initRegistro();
+</script>
